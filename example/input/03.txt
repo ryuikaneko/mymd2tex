@@ -1,0 +1,218 @@
+ED / conventional VMC / NN-VMC (RBM, CNN, GCNN, RNN, Transformer) / DMRG / iPEPS を年代順・系サイズ・境界条件・エネルギー・磁化・変分か外挿かまで含めて1枚の比較表を作成してください。磁化は有限系だとS(q) peakから出せると思います。飽和磁化の規格化が1か1/2かも揃えてください。
+
+
+
+
+はい。比較可能な形に揃えると、かなり見通しがよくなります。
+
+まず規約を固定します。Hamiltonian は
+\[
+H=J\sum_{\langle ij\rangle}\mathbf S_i\cdot\mathbf S_j,\qquad J=1,\quad S=\frac12,
+\]
+エネルギーは \(e=E/(NJ)\)。磁化はすべて
+
+\[
+\boxed{\bar m\equiv \frac{m}{S}=2m}
+\]
+
+として、**完全な古典 120° 秩序＝飽和磁化を 1** に規格化します。したがって論文中の \(m=0.20\) は、この表では \(\bar m=0.40\) です。
+
+### 最近接・等方的 triangular \(S=1/2\) Heisenberg model の比較
+
+| 年 | 方法・文献 | 系サイズ・境界条件 | エネルギー \(e=E/N\) | 磁化 \(\bar m\)（飽和=1） | 値の性格 |
+|---|---|---|---:|---:|---|
+| **1992–94** | **ED**, Bernu *et al.* | \(N\le36\), PBC | \(N=36:\) **−0.5603734**；古い \(N\to\infty\) 外挿 \(\sim-0.5445\)〜−0.5475 | **\(\sim0.50\)** | \(N=36\) energy は厳密；\(e_\infty,m_\infty\) は finite-size extrap. [DOI](https://doi.org/10.1103/PhysRevLett.69.2590?utm_source=chatgpt.com) |
+| **2007** | **DMRG**, White & Chernyshev | cylinder, PBC\(_y\)×OBC\(_x\), edge pinning；\(\sim140\) sites | — | **0.410(30)** \([m=0.205(15)]\) | local pinned moment を truncation/size extrap. [arXiv](https://arxiv.org/abs/0705.2746) |
+| **2009** | **conventional VMC**, projected BCS / magnetic WF, Heidarian–Sorella–Becca | \(L\le24\), \(N\le576\), PBC | **−0.5470(1)** \(N\to\infty\) | **\(\sim0.53\)** \([m\simeq0.265]\) | 有限 \(L\) は variational；表の値は FSS。\(S(\mathbf Q)\) より評価 [エレクトロニクスと本](https://electronicsandbooks.com/edt/manual/Magazine/P/Physical%20Review%20B/2009%20Volume%2080/1/PhysRevB.80.012404.pdf#page=1) |
+| **2014** | **mVMC**, projected fermion, Kaneko–Morita–Imada | \(N\le18^2=324\), PBC | \(6^2:\) −0.55519(4)；\(e_\infty\sim\) **−0.5449(2)** | **0.543(6)** \([m=0.2715(30)]\) | 有限系 variational + FSS。この論文は \(S(Q)\to m\) の幾何係数を明示 [ResearchGate](https://www.researchgate.net/publication/263582819_Gapless_Spin-Liquid_Phase_in_an_Extended_Spin_12_Triangular_Heisenberg_Model?utm_source=chatgpt.com) |
+| **2019** | **RBM + Gutzwiller VMC**, Ferrari–Becca–Carrasquilla | \(6\times6\), PBC | **\(\sim-0.553\)** | — | neural correlator × projected-fermion WF；有限系 variational [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.100.125131?utm_source=chatgpt.com) |
+| **2022** | **CNN系：LCN**, Fu *et al.* | \(6\times6\), PBC | **−0.5601(4)** | — | finite-cluster NN-VMC, variational [arXiv](https://arxiv.org/abs/2206.07370?utm_source=chatgpt.com) |
+| **2023** | **GCNN**, Roth–Szabó–MacDonald | \(6\times6\), PBC | **−0.560313(3)** | — | finite-cluster NN-VMC, variational；EDとの差 \(6.0\times10^{-5}\)/site [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.054410?utm_source=chatgpt.com) |
+| **2024** | **DMRG**, Huang–Qian–Qin | cylinders, \(L_y\le12\), 最大 \(\sim312\) sites | **−0.5503(8)** | **0.416(16)** \([m=0.208(8)]\) | bond dimension \(D\le24000\)；truncation-error + width/FSS extrap. [ResearchGate](https://www.researchgate.net/publication/377631678_On_the_magnetization_of_the_120circ_order_of_the_spin-12_triangular_lattice_Heisenberg_model_a_DMRG_revisited?utm_source=chatgpt.com) |
+| **2024** | **spiral iPEPS**, Hasik–Corboz | **infinite lattice**, \(D\le6\) | \(D=6:\) −0.55119；FCLS **−0.55160(9)** | **0.356(4)** \([m=0.178(2)]\)* | 有限 \(D\) variational ansatz；表の最終値は finite-correlation-length scaling [APS Journals](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.133.176502?utm_source=chatgpt.com) |
+| **2025** | **RNN-VMC**, Moss *et al.* | PBC tori \(L=6\to30\), 最大 \(N=900\) | \(30^2:\) **−0.54793(1)**；zero-variance+FSS **−0.5517569(9)** | **0.384(4)** from \(S(Q)\)；**0.396(4)** from long-distance \(C(r)\) | raw \(e_L\) は variational；−0.5517569 は **zero-variance/FSS 外挿で upper bound ではない** [DOI](https://doi.org/10.1103/nh89-6jmf?utm_source=chatgpt.com) |
+| **2026** | **Transformer / spatial-attention ViT**, Viteritti–Rende–Sachdev–Carleo | PBC \(L=18,24,30,42\), 最大 \(N=1764\) | \(42^2:\) **−0.551429(1)**；zero-var. −0.55171(1)；\(L\to\infty:\) **−0.55168(2)** | **0.296(2)**† \([m=0.148(1)]\) | raw \(e_L\) は variational；zero-variance および TL 値は extrapolation [arXiv](https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com) |
+
+\* Hasik–Corboz は extrapolation の仕方による系統差も示しており、\(m^2\) を外挿すると \(m\simeq0.159(5)\)、すなわち \(\bar m\simeq0.318(10)\) になります。したがって iPEPS の磁化は **0.32–0.36 程度**と見るのが安全です。[arXiv](https://arxiv.org/html/2311.05534)
+
+---
+
+## \(S(\mathbf q)\) からの磁化規格化
+
+ここが一番大事です。
+
+通常
+
+\[
+S(\mathbf q)=
+\frac1N\sum_{ij}
+e^{i\mathbf q\cdot(\mathbf r_i-\mathbf r_j)}
+\langle{\bf S}_i\cdot{\bf S}_j\rangle
+\]
+
+と定義し、120° ordered state を
+
+\[
+\langle{\bf S}_i\cdot{\bf S}_j\rangle
+\longrightarrow
+m^2\cos[\mathbf Q\cdot(\mathbf r_i-\mathbf r_j)]
+\]
+
+とすると、**単一の K 点 \(\mathbf Q\)** については
+
+\[
+\frac{S(\mathbf Q)}{N}
+\longrightarrow
+\frac{m^2}{2}.
+\]
+
+したがって物理的な sublattice moment は
+
+\[
+\boxed{
+m=\sqrt{\frac{2S(\mathbf Q)}{N}}
+}
+\]
+
+で、今回の「飽和磁化=1」規格化なら
+
+\[
+\boxed{
+\bar m
+=\frac{m}{1/2}
+=2\sqrt{\frac{2S(\mathbf Q)}{N}}
+}.
+\]
+
+たとえば完璧な古典 120° state、\(m=1/2\) なら
+
+\[
+\frac{S(Q)}{N}=\frac18,
+\qquad
+2\sqrt{2\times\frac18}=1,
+\]
+
+となります。
+
+### ただし論文によって係数が違う
+
+これは要注意です。Kaneko *et al.* は例えば
+
+\[
+S(\mathbf q)
+=\frac{1}{3N}\sum_{ij}\langle{\bf S}_i\cdot{\bf S}_j\rangle e^{i\mathbf q\cdot r_{ij}}
+\]
+
+という別規格化を用い、120° order に対して補正係数 \(c=6\) を明示的に入れています。したがって、**論文の \(S(Q)\) の数字だけをそのまま比較するのは危険**です。[ResearchGate](https://www.researchgate.net/publication/263582819_Gapless_Spin-Liquid_Phase_in_an_Extended_Spin_12_Triangular_Heisenberg_Model?utm_source=chatgpt.com)
+
+表ではできる限り最終的な physical sublattice magnetization \(m\) に戻してから
+
+\[
+\bar m=2m
+\]
+
+へ変換しました。
+
+---
+
+## Transformer 2026 の磁化には、ちょっと気になる規格化問題がある
+
+ここは今回調べていて特に注意すべき点でした。
+
+Viteritti *et al.* は
+
+\[
+M_0=0.148(1)
+\]
+
+を報告しており、本文・abstract で明確に **“about 30% of the classical value”** と解釈しています。古典値を \(S=1/2\) とすれば
+
+\[
+\frac{0.148}{0.5}=0.296,
+\]
+
+なので表では
+
+\[
+\boxed{\bar m=0.296(2)}
+\]
+
+としました。[arXiv](https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com)
+
+ところが、論文に書かれた単一 \(K\)-point の structure-factor 定義を文字通り上の式で解釈すると、120° order では本来 \(\sqrt2\) の幾何係数が必要です。その場合は
+
+\[
+\bar m
+=2\sqrt2(0.148)
+\simeq0.419.
+\]
+
+つまり、
+
+\[
+\boxed{0.296\quad\text{vs.}\quad0.419}
+\]
+
+というかなり大きな差になります。
+
+著者自身は \(0.148\) を physical moment として DMRG/iPEPS と比較しているため、**比較表では著者の意図した convention に従って 0.296 を採用**しました。ただし、ユーザーさんが指摘された「\(S(q)\) peak から出すなら規格化を揃えるべき」という観点では、ここは明示的に注意書きを入れるべきだと思います。RNN 論文の \(S(Q)\) ベースの \(M=0.192(2)\) にも似た convention の問題があるので、Moss *et al.* については independent な長距離相関からの \(0.198(2)\) も併記しました。[arXiv](https://arxiv.org/html/2505.20406)
+
+---
+
+## この表から見えること
+
+エネルギーだけを見ると、有限 \(6\times6\) では
+
+\[
+e_{\rm ED}=-0.5603734,
+\]
+\[
+e_{\rm GCNN}=-0.560313(3),
+\]
+\[
+e_{\rm CNN/LCN}=-0.5601(4),
+\]
+
+なので、**GCNN は ED にほぼ届いています**。ただしこれは \(N=36\) の話です。
+
+一方、熱力学極限について現代的な値を並べると、
+
+\[
+\begin{aligned}
+e_{\rm DMRG}&=-0.5503(8),\\
+e_{\rm iPEPS}&\simeq-0.55160(9),\\
+e_{\rm RNN,ZV}&=-0.5517569(9),\\
+e_{\rm Transformer}&=-0.55168(2).
+\end{aligned}
+\]
+
+となり、ざっくり
+
+\[
+\boxed{e_\infty\simeq-0.5516\text{--}-0.5518}
+\]
+
+に集まっています。ただし RNN の −0.5517569 と Transformer の −0.55168 は **zero-variance / finite-size extrapolation なので、VMC の有限系 variational upper bound そのものではありません**。[Ketworks](https://ketworks.org/wiki/triangular-heisenberg/?utm_source=chatgpt.com)
+
+磁化の方はむしろばらつきが大きく、
+
+\[
+\bar m\sim
+0.54\quad\text{conventional VMC}
+\rightarrow
+0.42\quad\text{DMRG}
+\rightarrow
+0.32\text{--}0.36\quad\text{iPEPS}
+\rightarrow
+0.30\quad\text{latest Transformer}
+\]
+
+という傾向になっています。つまり、**エネルギー精度が上がるにつれて 120° magnetization がかなり下がる**のが最近の結果の特徴です。Viteritti *et al.* もこの相関を強調しています。[arXiv](https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com)
+
+なお、表の **RBM は「pure RBM」ではなく RBM correlator × Gutzwiller-projected fermion** です。Ferrari *et al.* の構成がそれに当たります。pure RBM 単体の最近の benchmark では \(6\times6\) でも \(e\sim-0.492\) 程度のものがあり、三角格子の sign structure を表現するにはかなり苦戦します。[APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.100.125131?utm_source=chatgpt.com)
+
+論文用に使うなら、磁化については今後
+\[
+\boxed{\bar m^2\equiv\frac{8S(\mathbf K)}{N}}
+\]
+のように**自分の定義を明記して classical 120° state で \(\bar m=1\) になることを併記する**のが一番安全です。これなら論文間の \(1/2,\sqrt2,3,6\) の係数問題を避けられます。

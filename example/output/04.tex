@@ -1,0 +1,722 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  japanese,
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,provide=*]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,provide=*]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Added by md2tex_ja.py
+% Japanese support comes from the ltjsarticle class (LuaTeX-ja).
+\usepackage{amsmath,amssymb,mathtools}
+% Do not load the bm package together with Pandoc's unicode-math: that
+% combination can break \\boldsymbol on Greek letters under LuaLaTeX.
+% Keep a lightweight \\bm compatibility command for Markdown that uses it.
+\providecommand{\bm}[1]{\boldsymbol{#1}}
+\usepackage{array,longtable,booktabs}
+\usepackage{xurl}
+\usepackage{pdflscape}
+\usepackage{ragged2e}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\LTpre}{0.5\baselineskip}
+\setlength{\LTpost}{0.5\baselineskip}
+\Urlmuskip=0mu plus 1mu
+\sloppy
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdflang={ja-JP},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+これまでに出てきた全ての文献の著者・タイトル・出版社・doi等をまとめて整理して載せてもらえますか？
+
+はい。これまで会話中で\textbf{原著論文として登場したものを重複除去}し、書誌情報を整理しました。前の回答では benchmark サイトや ResearchGate を参照した箇所もありましたが、以下ではできる限り \textbf{出版社の原著ページ／arXiv} に基づいています。2026年12月6日時点です。
+
+なお、\(J_1\)-\(J_2\) 模型や異方的三角格子を扱う論文も含まれますが、これまでの比較では \textbf{\(J_2=0\)} または \textbf{等方点} の pure nearest-neighbor triangular Heisenberg model の値を使っていました。
+
+\subsection{1. Exact diagonalization}\label{exact-diagonalization}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1992 & \textbf{B. Bernu, C. Lhuillier, L. Pierre} & \emph{Signature of Néel order in exact spectra of quantum antiferromagnets on finite lattices} & \textbf{Physical Review Letters 69, 2590 (1992)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevLett.69.2590}} \href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.69.2590?utm_source=chatgpt.com}{APS Journals} \\
+1994 & \textbf{B. Bernu, P. Lecheminant, C. Lhuillier, L. Pierre} & \emph{Exact spectra, spin susceptibilities, and order parameter of the quantum Heisenberg antiferromagnet on the triangular lattice} & \textbf{Physical Review B 50, 10048 (1994)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevB.50.10048}}; arXiv:\textbf{cond-mat/9407028} \href{https://journals.aps.org/prb/abstract/10.1103/PhysRevB.50.10048?utm_source=chatgpt.com}{APS Journals} \\
+\end{longtable}
+}
+
+\endgroup
+
+特に後者が、\(N=36\) の
+\[e_0=-0.5603734\]
+などを引用するときの中心的な ED 文献です。APS の abstract でも周期境界クラスターを \(N=36\) まで厳密対角化したことが明記されています。 \href{https://journals.aps.org/prb/abstract/10.1103/PhysRevB.50.10048?utm_source=chatgpt.com}{APS Journals}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Conventional VMC / entangled-plaquette / mVMC}\label{conventional-vmc-entangled-plaquette-mvmc}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2009 & \textbf{Dariush Heidarian, Sandro Sorella, Federico Becca} & \emph{Spin-\(1/2\) Heisenberg model on the anisotropic triangular lattice: From magnetism to a one-dimensional spin liquid} & \textbf{Physical Review B 80, 012404 (2009)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevB.80.012404}}; arXiv:\textbf{0902.2338} \href{https://arts.units.it/handle/11368/2939642?utm_source=chatgpt.com}{arts.units.it} \\
+2010 & \textbf{Fabio Mezzacapo, J. Ignacio Cirac} & \emph{Ground-state properties of the spin-\(1/2\) antiferromagnetic Heisenberg model on the triangular lattice: a variational study based on entangled-plaquette states} & \textbf{New Journal of Physics 12, 103039 (2010)}, IOP Publishing / Deutsche Physikalische Gesellschaft & \textbf{\nolinkurl{10.1088/1367-2630/12/10/103039}}; arXiv:\textbf{1006.4480} \href{https://iopscience.iop.org/article/10.1088/1367-2630/12/10/103039/pdf?utm_source=chatgpt.com\#page=2}{IOPscience} \\
+2014 & \textbf{Ryui Kaneko, Satoshi Morita, Masatoshi Imada} & \emph{Gapless Spin-Liquid Phase in an Extended Spin \(1/2\) Triangular Heisenberg Model} & \textbf{Journal of the Physical Society of Japan 83, 093707 (2014)}, The Physical Society of Japan & \textbf{\nolinkurl{10.7566/JPSJ.83.093707}}; arXiv:\textbf{1407.0318} \href{https://waseda.elsevierpure.com/en/publications/gapless-spin-liquid-phase-in-an-extended-spin-12-triangular-heise/?utm_source=chatgpt.com}{Waseda University} \\
+2016 & \textbf{Yasir Iqbal, Wen-Jun Hu, Ronny Thomale, Didier Poilblanc, Federico Becca} & \emph{Spin liquid nature in the Heisenberg \(J_1-J_2\) triangular antiferromagnet} & \textbf{Physical Review B 93, 144411 (2016)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevB.93.144411}}; arXiv:\textbf{1601.06018} \href{https://arts.units.it/handle/11368/2939685?utm_source=chatgpt.com}{arts.units.it} \\
+\end{longtable}
+}
+
+\endgroup
+
+このうち pure 最近接模型との比較に特に直接的なのは、Heidarian--Sorella--Becca の\textbf{等方点}、Mezzacapo--Cirac の pure model、Kaneko--Morita--Imada と Iqbal et al.~の \textbf{\(J_2=0\)} です。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. DMRG}\label{dmrg}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2007 & \textbf{Steven R. White, A. L. Chernyshev} & \emph{Néel Order in Square and Triangular Lattice Heisenberg Models} & \textbf{Physical Review Letters 99, 127004 (2007)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevLett.99.127004}}; arXiv:\textbf{0705.2746} \href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.99.127004?utm_source=chatgpt.com}{APS Journals} \\
+2024 & \textbf{Jiale Huang, Xiangjian Qian, Mingpu Qin} & \emph{On the magnetization of the \(120^\circ\) order of the spin-\(1/2\) triangular lattice Heisenberg model: a DMRG revisited} & \textbf{Journal of Physics: Condensed Matter 36, 185602 (2024)}, IOP Publishing & \textbf{\nolinkurl{10.1088/1361-648X/ad21a8}}; arXiv:\textbf{2310.11774} \href{https://pubmed.ncbi.nlm.nih.gov/38262049/?utm_source=chatgpt.com}{PubMed} \\
+\end{longtable}
+}
+
+\endgroup
+
+磁化の benchmark としてはこの2本が特に重要です。White--Chernyshev は cylinder + pinning field、Huang--Qian--Qin は最大 \(L_y=12\)、bond dimension \(D=24000\) まで計算し、後者は
+\[m=0.208(8)\]
+を報告しています。 \href{https://pubmed.ncbi.nlm.nih.gov/38262049/?utm_source=chatgpt.com}{PubMed}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{4. Neural-network VMC}\label{neural-network-vmc}
+
+\subsubsection{4.1 RBM}\label{rbm}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2019 & \textbf{Francesco Ferrari, Federico Becca, Juan Carrasquilla} & \emph{Neural Gutzwiller-projected variational wave functions} & \textbf{Physical Review B 100, 125131 (2019)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevB.100.125131}}; arXiv:\textbf{1906.00463} \href{https://journals.aps.org/prb/abstract/10.1103/PhysRevB.100.125131?utm_source=chatgpt.com}{APS Journals} \\
+\end{longtable}
+}
+
+\endgroup
+
+これは「pure RBM」ではなく、
+
+\[\text{Gutzwiller-projected fermionic WF}\times\text{RBM correlator}\]
+
+という構成です。論文自体も RBM により Gutzwiller-projected fermionic state を改善する方法と説明しています。 \href{https://journals.aps.org/prb/abstract/10.1103/PhysRevB.100.125131?utm_source=chatgpt.com}{APS Journals}
+
+\subsubsection{4.2 CNN / Lattice Convolutional Network}\label{cnn-lattice-convolutional-network}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1790}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1953}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1953}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1953}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1953}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2022 preprint / 2024 proceedings & \textbf{Cong Fu, Xuan Zhang, Huixin Zhang, Hongyi Ling, Shenglong Xu, Shuiwang Ji} & \emph{Lattice Convolutional Networks for Learning Ground States of Quantum Many-Body Systems} & \textbf{Proceedings of the 2024 SIAM International Conference on Data Mining (SDM), pp.~490--\allowbreak{}498}, SIAM & \textbf{\nolinkurl{10.1137/1.9781611978032.57}}; arXiv:\textbf{2206.07370} \href{https://arxiv.org/abs/2206.07370?utm_source=chatgpt.com}{arXiv} \\
+\end{longtable}
+}
+
+\endgroup
+
+ここは前の回答から一つ訂正・更新があります。以前は「2022年の preprint」として紹介しましたが、その後 \textbf{2024 SIAM SDM proceedings として正式掲載}されています。 \href{https://epubs.siam.org/doi/abs/10.1137/1.9781611978032.57?utm_source=chatgpt.com}{SIAM}
+
+\subsubsection{4.3 GCNN}\label{gcnn}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2023 & \textbf{Christopher Roth, Attila Szabó, Allan H. MacDonald} & \emph{High-accuracy variational Monte Carlo for frustrated magnets with deep neural networks} & \textbf{Physical Review B 108, 054410 (2023)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevB.108.054410}}; arXiv:\textbf{2211.07749} \href{https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.054410?utm_source=chatgpt.com}{APS Journals} \\
+\end{longtable}
+}
+
+\endgroup
+
+space-group symmetry を組み込んだ \textbf{group convolutional neural network (GCNN)} の論文です。三角格子 \(6\times6\) の ED benchmark に非常に近いエネルギーを出した文献として重要です。 \href{https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.054410?utm_source=chatgpt.com}{APS Journals}
+
+\subsubsection{4.4 RNN}\label{rnn}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2025 & \textbf{M. Schuyler Moss, Roeland Wiersema, Mohamed Hibat-Allah, Juan Carrasquilla, Roger G. Melko} & \emph{Leveraging recurrence in neural network wavefunctions for large-scale simulations of Heisenberg antiferromagnets on the triangular lattice} & \textbf{Physical Review B 112, 134449 (2025)}, American Physical Society & \textbf{\nolinkurl{10.1103/nh89-6jmf}}; arXiv:\textbf{2505.20406} \href{https://journals.aps.org/prb/abstract/10.1103/nh89-6jmf?utm_source=chatgpt.com}{APS Journals} \\
+\end{longtable}
+}
+
+\endgroup
+
+最大 \(30\times30=900\) sites まで扱った RNN-VMC の論文です。 \href{https://journals.aps.org/prb/abstract/10.1103/nh89-6jmf?utm_source=chatgpt.com}{APS Journals}
+
+なお、
+
+\[\boxed{\text{\nolinkurl{10.1103/nh89-6jmf}}}\]
+
+という DOI は見慣れない形式ですが、\textbf{誤植ではなく APS の現在の DOI です}。 \href{https://journals.aps.org/prb/abstract/10.1103/nh89-6jmf?utm_source=chatgpt.com}{APS Journals}
+
+\subsubsection{4.5 Transformer / spatial attention}\label{transformer-spatial-attention}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0899}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2270}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2270}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1892}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2270}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載状況
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2026 & \textbf{Luciano Loris Viteritti, Riccardo Rende, Subir Sachdev, Giuseppe Carleo} & \emph{Approaching the Thermodynamic Limit with Neural-Network Quantum States} & \textbf{arXiv preprint}（2026-12-06時点） & arXiv:\textbf{2602.02665}; arXiv DOI \textbf{\nolinkurl{10.48550/arXiv.2602.02665}} \href{https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com}{arXiv} \\
+\end{longtable}
+}
+
+\endgroup
+
+これは spatial-attention mechanism を持つ Transformer NQS で、三角格子では最大 \(42\times42=1764\) sites を扱っています。現時点では、私が確認できた範囲では\textbf{査読誌の volume/article number は付いておらず preprint}です。 \href{https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com}{arXiv}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{5. Tensor network / iPEPS / iPESS}\label{tensor-network-ipeps-ipess}
+
+\subsubsection{5.1 Tensor-network state}\label{tensor-network-state}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2022 & \textbf{Qian Li, Hong Li, Jize Zhao, Hong-Gang Luo, Z. Y. Xie} & \emph{Magnetization of the spin-\(1/2\) Heisenberg antiferromagnet on the triangular lattice} & \textbf{Physical Review B 105, 184418 (2022)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevB.105.184418}}; arXiv:\textbf{2009.03765} \href{https://journals.aps.org/prb/abstract/10.1103/PhysRevB.105.184418?ft=1&utm_source=chatgpt.com}{APS Journals} \\
+\end{longtable}
+}
+
+\endgroup
+
+pure triangular Heisenberg model を直接扱った tensor-network benchmark です。
+
+\subsubsection{5.2 Coarse-grained iPEPS}\label{coarse-grained-ipeps}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2022 & \textbf{Runze Chi, Yang Liu, Yuan Wan, Hai-Jun Liao, T. Xiang} & \emph{Spin Excitation Spectra of Anisotropic Spin-\(1/2\) Triangular Lattice Heisenberg Antiferromagnets} & \textbf{Physical Review Letters 129, 227201 (2022)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevLett.129.227201}}; arXiv:\textbf{2201.12121} \href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.129.227201?utm_source=chatgpt.com}{APS Journals} \\
+\end{longtable}
+}
+
+\endgroup
+
+後続の PEPS 論文で比較される \textbf{coarse-grained iPEPS} の結果はこちらです。
+
+\subsubsection{5.3 Spiral iPEPS}\label{spiral-ipeps}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0899}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1892}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2270}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2270}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2270}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2024 & \textbf{Juraj Hasik, Philippe Corboz} & \emph{Incommensurate Order with Translationally Invariant Projected Entangled-Pair States: Spiral States and Quantum Spin Liquid on the Anisotropic Triangular Lattice} & \textbf{Physical Review Letters 133, 176502 (2024)}, American Physical Society & \textbf{\nolinkurl{10.1103/PhysRevLett.133.176502}}; arXiv:\textbf{2311.05534} \href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.133.176502?utm_source=chatgpt.com}{APS Journals} \\
+\end{longtable}
+}
+
+\endgroup
+
+異方的 triangular lattice 全体を扱いますが、等方点が今回の pure model に対応します。無限系 iPEPS を用いた磁化・エネルギー比較で重要です。 \href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.133.176502?utm_source=chatgpt.com}{APS Journals}
+
+\subsubsection{5.4 Native triangular-lattice PEPS}\label{native-triangular-lattice-peps}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載誌・出版社
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2026 & \textbf{Jan Naumann, Jens Eisert, Philipp Schmoll} & \emph{Variational optimization of projected entangled-pair states on the triangular lattice} & \textbf{Physical Review B 113, 045117 (2026)}, American Physical Society & \textbf{\nolinkurl{10.1103/g5gm-tzf8}}; arXiv:\textbf{2510.04907} \href{https://journals.aps.org/prb/abstract/10.1103/g5gm-tzf8?utm_source=chatgpt.com}{APS Journals} \\
+\end{longtable}
+}
+
+\endgroup
+
+これは square-lattice representation に diagonal bond を足す方式ではなく、\textbf{triangular lattice native の PEPS/CTMRG} を構築した論文です。 \href{https://journals.aps.org/prb/abstract/10.1103/g5gm-tzf8?utm_source=chatgpt.com}{APS Journals}
+
+こちらも
+
+\[\boxed{\text{\nolinkurl{10.1103/g5gm-tzf8}}}\]
+
+という新形式の APS DOI で、誤植ではありません。
+
+\subsubsection{5.5 2026 PEPS}\label{peps}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0864}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2184}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+タイトル
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+掲載状況
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI / arXiv
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2026 & \textbf{Litao Ma, Wei-Lin Tu, Didier Poilblanc, Ji-Yao Chen} & \emph{Investigation of the \(J_1-J_2\) Heisenberg model on the triangular lattice: A study with projected entangled-pair states} & \textbf{Physical Review B, accepted 19 Nov.~2026}, American Physical Society & \textbf{\nolinkurl{10.1103/3sxg-rg81}}; arXiv:\textbf{2606.31021} \href{https://journals.aps.org/prb/accepted/10.1103/3sxg-rg81?utm_source=chatgpt.com}{APS Journals} \\
+\end{longtable}
+}
+
+\endgroup
+
+2026年12月6日時点では APS が \textbf{``Accepted Paper''} として公開しており、まだ volume / article number は割り当てられていません。したがって現在の引用は
+
+\begin{quote}
+L. Ma, W.-L. Tu, D. Poilblanc, and J.-Y. Chen, \emph{Physical Review B}, accepted (2026), DOI: \nolinkurl{10.1103/3sxg-rg81.}
+\end{quote}
+
+のようにするのが安全です。 \href{https://journals.aps.org/prb/accepted/10.1103/3sxg-rg81}{APS Journals}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{全文献を年代順に一本化}\label{ux5168ux6587ux732eux3092ux5e74ux4ee3ux9806ux306bux4e00ux672cux5316}
+
+論文リストとしてそのまま使いやすい形にすると、次の \textbf{18本} です。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1169}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1169}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1662}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1292}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1723}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2585}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+No.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+年
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+手法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+第一著者
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Journal / status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+DOI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 1992 & ED & Bernu & PRL 69, 2590 & \nolinkurl{10.1103/PhysRevLett.69.2590} \\
+2 & 1994 & ED & Bernu & PRB 50, 10048 & \nolinkurl{10.1103/PhysRevB.50.10048} \\
+3 & 2007 & DMRG & White & PRL 99, 127004 & \nolinkurl{10.1103/PhysRevLett.99.127004} \\
+4 & 2009 & VMC & Heidarian & PRB 80, 012404 & \nolinkurl{10.1103/PhysRevB.80.012404} \\
+5 & 2010 & EPS/VMC & Mezzacapo & NJP 12, 103039 & \nolinkurl{10.1088/1367-2630/12/10/103039} \\
+6 & 2014 & mVMC & Kaneko & JPSJ 83, 093707 & \nolinkurl{10.7566/JPSJ.83.093707} \\
+7 & 2016 & VMC & Iqbal & PRB 93, 144411 & \nolinkurl{10.1103/PhysRevB.93.144411} \\
+8 & 2019 & RBM+VMC & Ferrari & PRB 100, 125131 & \nolinkurl{10.1103/PhysRevB.100.125131} \\
+9 & 2022/24 & CNN/LCN & Fu & SIAM SDM 2024 & \nolinkurl{10.1137/1.9781611978032.57} \\
+10 & 2022 & TN & Li & PRB 105, 184418 & \nolinkurl{10.1103/PhysRevB.105.184418} \\
+11 & 2022 & CG-iPEPS & Chi & PRL 129, 227201 & \nolinkurl{10.1103/PhysRevLett.129.227201} \\
+12 & 2023 & GCNN-VMC & Roth & PRB 108, 054410 & \nolinkurl{10.1103/PhysRevB.108.054410} \\
+13 & 2024 & DMRG & Huang & JPCM 36, 185602 & \nolinkurl{10.1088/1361-648X/ad21a8} \\
+14 & 2024 & spiral iPEPS & Hasik & PRL 133, 176502 & \nolinkurl{10.1103/PhysRevLett.133.176502} \\
+15 & 2025 & RNN-VMC & Moss & PRB 112, 134449 & \nolinkurl{10.1103/nh89-6jmf} \\
+16 & 2026 & native iPEPS & Naumann & PRB 113, 045117 & \nolinkurl{10.1103/g5gm-tzf8} \\
+17 & 2026 & Transformer-VMC & Viteritti & arXiv preprint & \nolinkurl{10.48550/arXiv.2602.02665} \\
+18 & 2026 & iPEPS & Ma & PRB, accepted & \nolinkurl{10.1103/3sxg-rg81} \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{特に「pure model の benchmark」を引用するなら}\label{ux7279ux306bpure-model-ux306e-benchmarkux3092ux5f15ux7528ux3059ux308bux306aux3089}
+
+全部を並べる必要がない場合、最低限の代表セットとしては、
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Bernu et al.~(1994)} --- ED\\
+\item
+  \textbf{White \& Chernyshev (2007)} --- DMRG / magnetization\\
+\item
+  \textbf{Heidarian, Sorella \& Becca (2009)} --- conventional VMC\\
+\item
+  \textbf{Kaneko, Morita \& Imada (2014)} --- mVMC\\
+\item
+  \textbf{Roth, Szabó \& MacDonald (2023)} --- GCNN-VMC\\
+\item
+  \textbf{Huang, Qian \& Qin (2024)} --- modern DMRG\\
+\item
+  \textbf{Hasik \& Corboz (2024)} --- iPEPS\\
+\item
+  \textbf{Moss et al.~(2025)} --- RNN-VMC\\
+\item
+  \textbf{Naumann, Eisert \& Schmoll (2026)} --- native triangular iPEPS\\
+\item
+  \textbf{Viteritti et al.~(2026)} --- Transformer NQS
+\end{enumerate}
+
+あたりで、ED → conventional VMC → DMRG → neural VMC → tensor network の流れをかなりきれいにカバーできます。
+
+なお、これまで補助的に参照した \textbf{KetWorks / Quantum Many-Body Leaderboard} は原著論文ではないため、上の18本には含めていません。また ResearchGate 等も書誌情報の一次引用先としては採用せず、可能な限り出版社・arXiv の情報へ置き換えました。
+
+必要なら次に、この18本を \textbf{BibTeX形式で一括}にして、さらに前に作った「エネルギー・磁化・サイズ・境界条件」の表と文献番号 \texttt{{[}1{]}–{[}18{]}} を完全対応させた、\textbf{論文にそのまま貼れる LaTeX table + bibliography} にできます。
+
+\end{document}

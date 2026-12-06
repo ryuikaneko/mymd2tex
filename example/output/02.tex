@@ -1,0 +1,309 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  japanese,
+  a4paper,
+]{ltjsarticle}
+\usepackage{xcolor}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,provide=*]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,provide=*]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Added by md2tex_ja.py
+% Japanese support comes from the ltjsarticle class (LuaTeX-ja).
+\usepackage{amsmath,amssymb,mathtools}
+% Do not load the bm package together with Pandoc's unicode-math: that
+% combination can break \\boldsymbol on Greek letters under LuaLaTeX.
+% Keep a lightweight \\bm compatibility command for Markdown that uses it.
+\providecommand{\bm}[1]{\boldsymbol{#1}}
+\usepackage{array,longtable,booktabs}
+\usepackage{xurl}
+\usepackage{pdflscape}
+\usepackage{ragged2e}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\LTpre}{0.5\baselineskip}
+\setlength{\LTpost}{0.5\baselineskip}
+\Urlmuskip=0mu plus 1mu
+\sloppy
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdflang={ja-JP},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+neural networkのvmcはありますか？
+
+あります。しかも pure 最近接の三角格子 \(S=1/2\) Heisenberg 模型は、\textbf{Neural Quantum State (NQS) を使った VMC の主要 benchmark の一つ}になっています。最近の結果は、通常の fermionic VMC よりかなり低いエネルギーまで到達しています。
+
+特に押さえておくとよいのは次の3系統です。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3032}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1958}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1579}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3032}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+NQS / VMC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+系サイズ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(E/N\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+文献
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{GCNN} (group-convolutional NN) & \(6\times6\) & \textbf{\(-0.560313(3)\)} & Roth, Szabó, MacDonald, PRB 108, 054410 (2023) \\
+GCNN & \(N=108\) & \textbf{\(-0.55315(3)\)} & 同上 \\
+\textbf{RNN} & \(12\times12\) & \(-0.5493(1)\) & Moss et al., PRB 112, 134449 (2025) \\
+RNN + zero-variance / finite-size extrap. & \(L\le30\) & \textbf{\(-0.5517569(9)\)} & Moss et al.~(2025) \\
+\textbf{Spatial-attention Vision Transformer} & \(18\times18\) & \(-0.551703(1)\) & Viteritti et al.~(2026) \\
+〃 & \(24\times24\) & \(-0.551602(1)\) & 〃 \\
+〃 & \(30\times30\) & \(-0.551528(1)\) & 〃 \\
+〃 & \(42\times42\) & \textbf{\(-0.551429(1)\)} & 〃 \\
+Transformer, \(L\to\infty\) extrap. & thermodynamic limit & \textbf{\(-0.55168(2)\)} & Viteritti et al.~(2026) \\
+\end{longtable}
+}
+
+\endgroup
+
+すべて
+\[H=J\sum_{\langle ij\rangle}\mathbf S_i\cdot\mathbf S_j,\qquad J=1\]
+の \textbf{最近接のみ・等方的} な模型です。benchmark のまとめでもこれらの値が整理されています。\href{https://ketworks.org/wiki/triangular-heisenberg/}{Ketworks}
+
+\subsubsection{1. Roth--Szabó--MacDonald: GCNN}\label{rothszabuxf3macdonald-gcnn}
+
+かなり重要なのが
+
+\begin{quote}
+C. Roth, A. Szabó, A. H. MacDonald,\\
+\textbf{``High-accuracy variational Monte Carlo for frustrated magnets with deep neural networks,''}\\
+Phys. Rev.~B \textbf{108}, 054410 (2023).
+\end{quote}
+
+です。space-group symmetry を組み込んだ \textbf{group convolutional neural network (GCNN)} を波動関数として VMC を行っています。\href{https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.054410?utm_source=chatgpt.com}{APS Journals}
+
+特に \(6\times6\), \(N=36\) では
+
+\[e_{\rm GCNN}=-0.560313(3)\]
+
+に対して ED が
+
+\[e_{\rm ED}=-0.5603734.\]
+
+なので差は
+
+\[\Delta e\simeq 6.0\times10^{-5}\]
+
+しかありません。普通の Gutzwiller VMC の
+
+\[e\simeq-0.5480\]
+
+と比べると相当すごいです。\href{https://ketworks.org/wiki/triangular-heisenberg/}{Ketworks}
+
+さらに \(N=108\) でも
+
+\[\boxed{e_{\rm GCNN}=-0.55315(3)}\]
+
+が報告されています。\href{https://githubhelp.com/quantum-many-body-leaderboard/quantum-many-body-leaderboard?utm_source=chatgpt.com}{GitHubHelp}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{2. Moss et al.: RNN-VMC}\label{moss-et-al.-rnn-vmc}
+
+もっと大きい系を直接扱ったのが
+
+\begin{quote}
+M. S. Moss, R. Wiersema, M. Hibat-Allah, J. Carrasquilla, R. G. Melko,\\
+\textbf{``Leveraging recurrence in neural network wavefunctions for large-scale simulations of Heisenberg antiferromagnets on the triangular lattice,''}\\
+Phys. Rev.~B \textbf{112}, 134449 (2025).
+\end{quote}
+
+です。
+
+\textbf{2D recurrent neural network} を autoregressive wave function として使い、最大
+
+\[30\times30=900\ {\rm spins}\]
+
+まで扱っています。三角格子では sign structure の学習がかなり難しく、3-sublattice basis rotation や variational neural annealing を使って精度を改善しています。\href{https://journals.aps.org/prb/abstract/10.1103/nh89-6jmf?utm_source=chatgpt.com}{APS Journals}
+
+たとえば \(12\times12\) の raw variational energy は
+
+\[e_{\rm RNN}\simeq-0.5493(1).\]
+
+また zero-variance extrapolation と finite-size scaling を組み合わせて、
+
+\[\boxed{e_\infty\simeq-0.5517569(9)}\]
+
+という値を出しています。\href{https://ketworks.org/wiki/triangular-heisenberg/}{Ketworks}
+
+ただし、この \textbf{\(-0.5517569\)} は「NN 波動関数そのものの variational energy」ではなく、\textbf{zero-variance + thermodynamic extrapolation} です。ここは表を作るとき区別した方がいいです。
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{3. Viteritti--Rende--Sachdev--Carleo: Transformer VMC}\label{viterittirendesachdevcarleo-transformer-vmc}
+
+そして現時点で特に面白いのが2026年の
+
+\begin{quote}
+L. L. Viteritti, R. Rende, S. Sachdev, G. Carleo,\\
+\textbf{``Approaching the Thermodynamic Limit with Neural-Network Quantum States,''}\\
+arXiv:2602.02665 (2026).
+\end{quote}
+
+です。これは現在 preprint です。\href{https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com}{arXiv}
+
+\textbf{Vision Transformer + spatial attention} を NQS として VMC し、
+
+\[42\times42=1764\]
+
+スピンまで計算しています。\href{https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com}{arXiv}
+
+raw な variational energy が
+
+\[\begin{array}{c|c}
+L & e_{\rm VMC}\\
+\hline
+18 & -0.551703(1)\\
+24 & -0.551602(1)\\
+30 & -0.551528(1)\\
+42 & -0.551429(1)
+\end{array}\]
+
+です。\href{https://ketworks.org/wiki/triangular-heisenberg/}{Ketworks}
+
+有限サイズでは \(L\) が大きくなるにつれてエネルギーが「高く」なるのはおかしくなく、Goldstone mode による finite-size correction が概ね
+
+\[e(L)=e_\infty-\frac{c}{L^3}+\cdots\]
+
+だからです。
+
+この finite-size scaling から
+
+\[\boxed{
+e_\infty=-0.55168(2)
+}\]
+
+を得ています。\href{https://lacuna.tiptreesystems.com/work/approaching-the-thermodynamic-limit-with-neural-network?utm_source=chatgpt.com}{Lacuna by Tiptree Systems}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{前の表に NN-VMC を追加するなら}\label{ux524dux306eux8868ux306b-nn-vmc-ux3092ux8ffdux52a0ux3059ux308bux306aux3089}
+
+かなりきれいに並べると、
+
+\$\$
+\boxed{
+\begin{array}{lll}
+\text{ED }(N=36)
+&-0.5603734
+&\text{Bernu et al.}\\[2mm]
+
+\text{fermionic VMC }(N\to\infty)
+&-0.5470(1)
+&\text{Heidarian et al.}\\[2mm]
+
+\text{NN-VMC, GCNN }(N=36)
+&-0.560313(3)
+&\text{Roth et al.}\\[2mm]
+
+\text{NN-VMC, GCNN }(N=108)
+&-0.55315(3)
+&\text{Roth et al.}\\[2mm]
+
+\text{NN-VMC, Transformer }(42\times42)
+&-0.551429(1)
+&\text{Viteritti et al.}\\[2mm]
+
+\text{NN-VMC extrap. }(N\to\infty)
+&-0.55168(2)
+&\text{Viteritti et al.}\\[2mm]
+
+\text{iPEPS }(N\to\infty)
+&\sim-0.5516
+&\text{modern iPEPS}
+\end{array}
+}
+\$\$
+
+という感じです。
+
+かなり面白いことに、\textbf{現在の neural-network VMC は「普通の VMC の亜種」というより、iPEPS と真っ向から競争できる精度}まで来ています。特に \(6\times6\) の GCNN は ED と \(10^{-4}\) 以下の精度で一致しています。Roth et al.~は深い GCNN と space-group symmetry を使うことで frustrated magnets で従来の variational ansatz を上回る精度を得ています。\href{https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.054410?utm_source=chatgpt.com}{APS Journals}
+
+一方、\textbf{熱力学極限の比較では注意が必要}です。\(-0.55168\) や \(-0.5517569\) は有限系での variational upper bound そのものではなく、zero-variance extrapolation や \(L\to\infty\) extrapolation を経た数字なので、iPEPS の extrapolated value と比較するのはよいですが、「変分原理による厳密な upper bound」として扱うべきではありません。\href{https://ketworks.org/wiki/triangular-heisenberg/}{Ketworks}
+
+必要なら次に、\textbf{ED / conventional VMC / NN-VMC (RBM, CNN, GCNN, RNN, Transformer) / DMRG / iPEPS を年代順・系サイズ・境界条件・エネルギー・変分か外挿かまで含めて1枚の比較表}にまとめます。これは論文の introduction や benchmark table にかなり使いやすい形にできます。
+
+\end{document}

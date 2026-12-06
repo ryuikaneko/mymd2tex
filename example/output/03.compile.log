@@ -1,0 +1,856 @@
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026/MacPorts 2026.78235_5) 
+ restricted system commands enabled.
+(./03.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ (/opt/local/share/texmf-texlive/tex/luatex/luatexja/ltjsarticle.cls
+Document Class: ltjsarticle 2025-05-26 ltjsclasses 
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/luatexja.sty
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/luatexja-core.sty
+(/opt/local/share/texmf-texlive/tex/generic/infwarerr/infwarerr.sty)
+(/opt/local/share/texmf-texlive/tex/luatex/luatexbase/luatexbase.sty
+(/opt/local/share/texmf-texlive/tex/luatex/ctablestack/ctablestack.sty))
+(/opt/local/share/texmf-texlive/tex/generic/ltxcmds/ltxcmds.sty)
+(/opt/local/share/texmf-texlive/tex/generic/pdftexcmds/pdftexcmds.sty
+(/opt/local/share/texmf-texlive/tex/generic/iftex/iftex.sty))
+(/opt/local/share/texmf-texlive/tex/latex/xkeyval/xkeyval.sty
+(/opt/local/share/texmf-texlive/tex/generic/xkeyval/xkeyval.tex
+(/opt/local/share/texmf-texlive/tex/generic/xkeyval/xkvutils.tex
+(/opt/local/share/texmf-texlive/tex/generic/xkeyval/keyval.tex))))
+(/opt/local/share/texmf-texlive/tex/latex/etoolbox/etoolbox.sty)
+(/opt/local/share/texmf-texlive/tex/latex/everyhook/everyhook.sty
+(/opt/local/share/texmf-texlive/tex/latex/svn-prov/svn-prov.sty))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/ltj-base.sty)
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/ltj-latex.sty
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjfont.sty
+(/opt/local/share/texmf-texlive/tex/latex/base/tuenc.def))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjdefs.sty
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/jfm-ujisv.lua)
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/jfm-ujis.lua))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjcore.sty
+(/opt/local/share/texmf-texlive/tex/latex/l3kernel/expl3.sty
+(/opt/local/share/texmf-texlive/tex/latex/l3backend/l3backend-luatex.def)))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-atbegshi.sty)
+ (/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-geometry.sty
+(/opt/local/share/texmf-texlive/tex/generic/iftex/ifluatex.sty))))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/luatexja-compat.sty))
+(/opt/local/share/texmf-texlive/tex/platex/jsclasses/jslogo.sty))
+(/opt/local/share/texmf-texlive/tex/latex/xcolor/xcolor.sty
+(/opt/local/share/texmf-texlive/tex/latex/graphics-cfg/color.cfg)
+(/opt/local/share/texmf-texlive/tex/latex/graphics-def/luatex.def)
+(/opt/local/share/texmf-texlive/tex/latex/graphics/mathcolor.ltx))
+(/opt/local/share/texmf-texlive/tex/latex/geometry/geometry.sty
+(/opt/local/share/texmf-texlive/tex/generic/iftex/ifvtex.sty))
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amstext.sty
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amsgen.sty))
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amsbsy.sty)
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amsopn.sty))
+(/opt/local/share/texmf-texlive/tex/latex/amsfonts/amssymb.sty
+(/opt/local/share/texmf-texlive/tex/latex/amsfonts/amsfonts.sty))
+(/opt/local/share/texmf-texlive/tex/latex/unicode-math/unicode-math.sty
+(/opt/local/share/texmf-texlive/tex/latex/unicode-math/unicode-math-luatex.sty
+(/opt/local/share/texmf-texlive/tex/latex/l3packages/xparse/xparse.sty)
+(/opt/local/share/texmf-texlive/tex/latex/l3packages/l3keys2e/l3keys2e.sty)
+(/opt/local/share/texmf-texlive/tex/latex/fontspec/fontspec.sty
+(/opt/local/share/texmf-texlive/tex/latex/fontspec/fontspec-luatex.sty
+(/opt/local/share/texmf-texlive/tex/latex/base/fontenc.sty)
+(/opt/local/share/texmf-texlive/tex/latex/fontspec/fontspec.cfg)))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-fontspec.sty)
+ (/opt/local/share/texmf-texlive/tex/latex/base/fix-cm.sty
+(/opt/local/share/texmf-texlive/tex/latex/base/ts1enc.def))
+(/opt/local/share/texmf-texlive/tex/lualatex/lualatex-math/lualatex-math.sty)
+(/opt/local/share/texmf-texlive/tex/latex/unicode-math/unicode-math-table.tex))
+)
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-unicode-math.
+sty) (/opt/local/share/texmf-texlive/tex/latex/lm/lmodern.sty)
+(/opt/local/share/texmf-texlive/tex/latex/upquote/upquote.sty
+(/opt/local/share/texmf-texlive/tex/latex/base/textcomp.sty))
+(/opt/local/share/texmf-texlive/tex/latex/microtype/microtype.sty
+(/opt/local/share/texmf-texlive/tex/latex/microtype/microtype-luatex.def)
+(/opt/local/share/texmf-texlive/tex/latex/microtype/microtype.cfg
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-microtype.sty
+
+Package luatexja Warning: LuaTeX-ja's patch against the microtype package 
+(luatexja)                (lltjp-microtype.sty, 2019-11-08) may not work.
+
+) (/opt/local/share/texmf-texlive/tex/latex/parskip/parskip.sty
+(/opt/local/share/texmf-texlive/tex/latex/kvoptions/kvoptions.sty
+(/opt/local/share/texmf-texlive/tex/latex/kvsetkeys/kvsetkeys.sty))
+Couldn't patch \@startsection
+) (/opt/local/share/texmf-texlive/tex/latex/tools/longtable.sty)
+(/opt/local/share/texmf-texlive/tex/latex/booktabs/booktabs.sty)
+(/opt/local/share/texmf-texlive/tex/latex/tools/array.sty)
+(/opt/local/share/texmf-texlive/tex/latex/caption/caption.sty
+(/opt/local/share/texmf-texlive/tex/latex/caption/caption3.sty)
+
+Package caption Warning: Unknown document class (or package),
+(caption)                standard defaults will be used.
+See the caption package documentation for explanation.
+
+(/opt/local/share/texmf-texlive/tex/latex/caption/ltcaption.sty))
+(/opt/local/share/texmf-texlive/tex/latex/tools/calc.sty)
+(/opt/local/share/texmf-texlive/tex/generic/babel/babel.sty
+(/opt/local/share/texmf-texlive/tex/generic/babel/luababel.def)
+(/opt/local/share/texmf-texlive/tex/generic/babel/luababel.def)
+(/opt/local/share/texmf-texlive/tex/generic/babel/locale/ja/babel-japanese.tex)
+ (/opt/local/share/texmf-texlive/tex/generic/babel/locale/ja/babel-japanese.tex
+)) (/opt/local/share/texmf-texlive/tex/lualatex/selnolig/selnolig.sty
+=== Package selnolig, Version 0.302, Date 2015/10/26 ===
+) (/opt/local/share/texmf-texlive/tex/latex/mathtools/mathtools.sty
+(/opt/local/share/texmf-texlive/tex/latex/mathtools/mhsetup.sty)
+
+Package mathtools Warning: For best results, please load mathtools *before* 
+(mathtools)                unicode-math on input line 127.
+
+) (/opt/local/share/texmf-texlive/tex/latex/xurl/xurl.sty
+(/opt/local/share/texmf-texlive/tex/latex/url/url.sty))
+(/opt/local/share/texmf-texlive/tex/latex/pdflscape/pdflscape.sty
+(/opt/local/share/texmf-texlive/tex/latex/pdflscape/pdflscape-nometadata.sty
+(/opt/local/share/texmf-texlive/tex/latex/graphics/lscape.sty
+(/opt/local/share/texmf-texlive/tex/latex/graphics/graphics.sty
+(/opt/local/share/texmf-texlive/tex/latex/graphics/trig.sty)
+(/opt/local/share/texmf-texlive/tex/latex/graphics-cfg/graphics.cfg)))))
+(/opt/local/share/texmf-texlive/tex/latex/ragged2e/ragged2e.sty)
+(/opt/local/share/texmf-texlive/tex/latex/bookmark/bookmark.sty
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/hyperref.sty
+(/opt/local/share/texmf-texlive/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/opt/local/share/texmf-texlive/tex/generic/pdfescape/pdfescape.sty)
+(/opt/local/share/texmf-texlive/tex/latex/hycolor/hycolor.sty)
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/nameref.sty
+(/opt/local/share/texmf-texlive/tex/latex/refcount/refcount.sty)
+(/opt/local/share/texmf-texlive/tex/generic/gettitlestring/gettitlestring.sty))
+ (/opt/local/share/texmf-texlive/tex/generic/stringenc/stringenc.sty)
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/pd1enc.def)
+(/opt/local/share/texmf-texlive/tex/generic/intcalc/intcalc.sty)
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/puenc.def)
+(/opt/local/share/texmf-texlive/tex/generic/bitset/bitset.sty
+(/opt/local/share/texmf-texlive/tex/generic/bigintcalc/bigintcalc.sty)))
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/hluatex.def
+(/opt/local/share/texmf-texlive/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/opt/local/share/texmf-texlive/tex/generic/uniquecounter/uniquecounter.sty)))
+(/opt/local/share/texmf-texlive/tex/latex/bookmark/bkm-pdftex.def))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-array.sty)
+No file 03.aux.
+(/opt/local/share/texmf-texlive/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/opt/local/share/texmf-texlive/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/opt/local/share/texmf-texlive/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+(/opt/local/share/texmf-texlive/tex/latex/lm/omllmm.fd)
+(/opt/local/share/texmf-texlive/tex/latex/amsfonts/umsa.fd)
+(/opt/local/share/texmf-texlive/tex/latex/amsfonts/umsb.fd)
+
+Package unicode-math Warning: Using \overbracket and \underbracket from
+(unicode-math)                `mathtools' package.
+(unicode-math)                 
+(unicode-math)                 Use \Uoverbracket and \Uunderbracket for
+(unicode-math)                original `unicode-math' definition.
+
+
+Package unicode-math Warning: I'm going to overwrite the following commands
+(unicode-math)                from the `mathtools' package: 
+(unicode-math)                 
+(unicode-math)                     \dblcolon, \coloneqq, \Coloneqq, \eqqcolon.
+(unicode-math)                
+(unicode-math)                 
+(unicode-math)                 Note that since I won't overwrite the other
+(unicode-math)                colon-like commands, using them will lead to
+(unicode-math)                inconsistencies.
+
+(/opt/local/share/texmf-texlive/tex/latex/microtype/mt-LatinModernRoman.cfg)
+(/opt/local/share/texmf-texlive/tex/latex/graphics/graphicx.sty)
+(/opt/local/share/texmf-texlive/tex/latex/microtype/mt-msa.cfg)
+(/opt/local/share/texmf-texlive/tex/latex/microtype/mt-msb.cfg) [1{/opt/local/v
+ar/db/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+
+Class ltjsarticle Warning: deprecated old font command `\bf' used.
+(ltjsarticle)              You should note, that since 1994 LaTeX2e provides a
+(ltjsarticle)              new font selection scheme called NFSS2 with several
+(ltjsarticle)              new, combinable font commands. This ltjsarticle
+(ltjsarticle)              class has defined the old font commands like
+(ltjsarticle)              `\bf' only for compatibility on input line 171.
+
+[2] [3] [4]
+
+Package caption Warning: Unused \captionsetup[table] on input line 44.
+See the caption package documentation for explanation.
+
+[5] (./03.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+)
+ 1983 words of node memory still in use:
+   10 hlist, 2 vlist, 5 rule, 2 glue, 4 kern, 1 glyph, 572 attribute, 78 glue_s
+pec, 56 attribute_list, 1 write, 14 user_defined, 3 pdf_action nodes
+   avail lists: 1:46,2:67450,3:993,4:1036,5:338,6:227,7:8602,8:51,9:2786,10:13,
+11:184
+</opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman7-regular.otf><
+/opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmsans12-regular.otf></
+opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman10-italic.otf></o
+pt/local/share/texmf-texlive/fonts/opentype/public/lm-math/latinmodern-math.otf
+></opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman7-bold.otf></o
+pt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman12-bold.otf></opt/
+local/share/texmf-texlive/fonts/opentype/public/lm/lmroman9-italic.otf></opt/lo
+cal/share/texmf-texlive/fonts/opentype/public/lm/lmroman9-bold.otf></opt/local/
+share/texmf-texlive/fonts/opentype/public/lm/lmroman9-regular.otf></opt/local/s
+hare/texmf-texlive/fonts/opentype/public/lm/lmsans10-regular.otf></opt/local/sh
+are/texmf-texlive/fonts/opentype/public/haranoaji/HaranoAjiGothic-Medium.otf></
+opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman10-bold.otf></opt
+/local/share/texmf-texlive/fonts/opentype/public/lm-math/latinmodern-math.otf><
+/opt/local/share/texmf-texlive/fonts/opentype/public/lm-math/latinmodern-math.o
+tf></opt/local/share/texmf-texlive/fonts/opentype/public/haranoaji/HaranoAjiMin
+cho-Regular.otf></opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroma
+n10-regular.otf>
+Output written on 03.pdf (5 pages, 151600 bytes).
+Transcript written on 03.log.
+
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026/MacPorts 2026.78235_5) 
+ restricted system commands enabled.
+(./03.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ (/opt/local/share/texmf-texlive/tex/luatex/luatexja/ltjsarticle.cls
+Document Class: ltjsarticle 2025-05-26 ltjsclasses 
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/luatexja.sty
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/luatexja-core.sty
+(/opt/local/share/texmf-texlive/tex/generic/infwarerr/infwarerr.sty)
+(/opt/local/share/texmf-texlive/tex/luatex/luatexbase/luatexbase.sty
+(/opt/local/share/texmf-texlive/tex/luatex/ctablestack/ctablestack.sty))
+(/opt/local/share/texmf-texlive/tex/generic/ltxcmds/ltxcmds.sty)
+(/opt/local/share/texmf-texlive/tex/generic/pdftexcmds/pdftexcmds.sty
+(/opt/local/share/texmf-texlive/tex/generic/iftex/iftex.sty))
+(/opt/local/share/texmf-texlive/tex/latex/xkeyval/xkeyval.sty
+(/opt/local/share/texmf-texlive/tex/generic/xkeyval/xkeyval.tex
+(/opt/local/share/texmf-texlive/tex/generic/xkeyval/xkvutils.tex
+(/opt/local/share/texmf-texlive/tex/generic/xkeyval/keyval.tex))))
+(/opt/local/share/texmf-texlive/tex/latex/etoolbox/etoolbox.sty)
+(/opt/local/share/texmf-texlive/tex/latex/everyhook/everyhook.sty
+(/opt/local/share/texmf-texlive/tex/latex/svn-prov/svn-prov.sty))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/ltj-base.sty)
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/ltj-latex.sty
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjfont.sty
+(/opt/local/share/texmf-texlive/tex/latex/base/tuenc.def))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjdefs.sty
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/jfm-ujisv.lua)
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/jfm-ujis.lua))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjcore.sty
+(/opt/local/share/texmf-texlive/tex/latex/l3kernel/expl3.sty
+(/opt/local/share/texmf-texlive/tex/latex/l3backend/l3backend-luatex.def)))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-atbegshi.sty)
+ (/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-geometry.sty
+(/opt/local/share/texmf-texlive/tex/generic/iftex/ifluatex.sty))))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/luatexja-compat.sty))
+(/opt/local/share/texmf-texlive/tex/platex/jsclasses/jslogo.sty))
+(/opt/local/share/texmf-texlive/tex/latex/xcolor/xcolor.sty
+(/opt/local/share/texmf-texlive/tex/latex/graphics-cfg/color.cfg)
+(/opt/local/share/texmf-texlive/tex/latex/graphics-def/luatex.def)
+(/opt/local/share/texmf-texlive/tex/latex/graphics/mathcolor.ltx))
+(/opt/local/share/texmf-texlive/tex/latex/geometry/geometry.sty
+(/opt/local/share/texmf-texlive/tex/generic/iftex/ifvtex.sty))
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amstext.sty
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amsgen.sty))
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amsbsy.sty)
+(/opt/local/share/texmf-texlive/tex/latex/amsmath/amsopn.sty))
+(/opt/local/share/texmf-texlive/tex/latex/amsfonts/amssymb.sty
+(/opt/local/share/texmf-texlive/tex/latex/amsfonts/amsfonts.sty))
+(/opt/local/share/texmf-texlive/tex/latex/unicode-math/unicode-math.sty
+(/opt/local/share/texmf-texlive/tex/latex/unicode-math/unicode-math-luatex.sty
+(/opt/local/share/texmf-texlive/tex/latex/l3packages/xparse/xparse.sty)
+(/opt/local/share/texmf-texlive/tex/latex/l3packages/l3keys2e/l3keys2e.sty)
+(/opt/local/share/texmf-texlive/tex/latex/fontspec/fontspec.sty
+(/opt/local/share/texmf-texlive/tex/latex/fontspec/fontspec-luatex.sty
+(/opt/local/share/texmf-texlive/tex/latex/base/fontenc.sty)
+(/opt/local/share/texmf-texlive/tex/latex/fontspec/fontspec.cfg)))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-fontspec.sty)
+ (/opt/local/share/texmf-texlive/tex/latex/base/fix-cm.sty
+(/opt/local/share/texmf-texlive/tex/latex/base/ts1enc.def))
+(/opt/local/share/texmf-texlive/tex/lualatex/lualatex-math/lualatex-math.sty)
+(/opt/local/share/texmf-texlive/tex/latex/unicode-math/unicode-math-table.tex))
+)
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-unicode-math.
+sty) (/opt/local/share/texmf-texlive/tex/latex/lm/lmodern.sty)
+(/opt/local/share/texmf-texlive/tex/latex/upquote/upquote.sty
+(/opt/local/share/texmf-texlive/tex/latex/base/textcomp.sty))
+(/opt/local/share/texmf-texlive/tex/latex/microtype/microtype.sty
+(/opt/local/share/texmf-texlive/tex/latex/microtype/microtype-luatex.def)
+(/opt/local/share/texmf-texlive/tex/latex/microtype/microtype.cfg
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basicmath' on input line 75.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `12\jsc@mpt '
+(microtype)                in font set `basictext' on input line 82.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `9\jsc@mpt '
+(microtype)                in font set `footnotesize' on input line 92.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `8\jsc@mpt '
+(microtype)                in font set `scriptsize' on input line 97.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+
+Package microtype Warning: Could not parse font size `10\jsc@mpt '
+(microtype)                in font set `normalfont' on input line 100.
+
+))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-microtype.sty
+
+Package luatexja Warning: LuaTeX-ja's patch against the microtype package 
+(luatexja)                (lltjp-microtype.sty, 2019-11-08) may not work.
+
+) (/opt/local/share/texmf-texlive/tex/latex/parskip/parskip.sty
+(/opt/local/share/texmf-texlive/tex/latex/kvoptions/kvoptions.sty
+(/opt/local/share/texmf-texlive/tex/latex/kvsetkeys/kvsetkeys.sty))
+Couldn't patch \@startsection
+) (/opt/local/share/texmf-texlive/tex/latex/tools/longtable.sty)
+(/opt/local/share/texmf-texlive/tex/latex/booktabs/booktabs.sty)
+(/opt/local/share/texmf-texlive/tex/latex/tools/array.sty)
+(/opt/local/share/texmf-texlive/tex/latex/caption/caption.sty
+(/opt/local/share/texmf-texlive/tex/latex/caption/caption3.sty)
+
+Package caption Warning: Unknown document class (or package),
+(caption)                standard defaults will be used.
+See the caption package documentation for explanation.
+
+(/opt/local/share/texmf-texlive/tex/latex/caption/ltcaption.sty))
+(/opt/local/share/texmf-texlive/tex/latex/tools/calc.sty)
+(/opt/local/share/texmf-texlive/tex/generic/babel/babel.sty
+(/opt/local/share/texmf-texlive/tex/generic/babel/luababel.def)
+(/opt/local/share/texmf-texlive/tex/generic/babel/luababel.def)
+(/opt/local/share/texmf-texlive/tex/generic/babel/locale/ja/babel-japanese.tex)
+ (/opt/local/share/texmf-texlive/tex/generic/babel/locale/ja/babel-japanese.tex
+)) (/opt/local/share/texmf-texlive/tex/lualatex/selnolig/selnolig.sty
+=== Package selnolig, Version 0.302, Date 2015/10/26 ===
+) (/opt/local/share/texmf-texlive/tex/latex/mathtools/mathtools.sty
+(/opt/local/share/texmf-texlive/tex/latex/mathtools/mhsetup.sty)
+
+Package mathtools Warning: For best results, please load mathtools *before* 
+(mathtools)                unicode-math on input line 127.
+
+) (/opt/local/share/texmf-texlive/tex/latex/xurl/xurl.sty
+(/opt/local/share/texmf-texlive/tex/latex/url/url.sty))
+(/opt/local/share/texmf-texlive/tex/latex/pdflscape/pdflscape.sty
+(/opt/local/share/texmf-texlive/tex/latex/pdflscape/pdflscape-nometadata.sty
+(/opt/local/share/texmf-texlive/tex/latex/graphics/lscape.sty
+(/opt/local/share/texmf-texlive/tex/latex/graphics/graphics.sty
+(/opt/local/share/texmf-texlive/tex/latex/graphics/trig.sty)
+(/opt/local/share/texmf-texlive/tex/latex/graphics-cfg/graphics.cfg)))))
+(/opt/local/share/texmf-texlive/tex/latex/ragged2e/ragged2e.sty)
+(/opt/local/share/texmf-texlive/tex/latex/bookmark/bookmark.sty
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/hyperref.sty
+(/opt/local/share/texmf-texlive/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/opt/local/share/texmf-texlive/tex/generic/pdfescape/pdfescape.sty)
+(/opt/local/share/texmf-texlive/tex/latex/hycolor/hycolor.sty)
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/nameref.sty
+(/opt/local/share/texmf-texlive/tex/latex/refcount/refcount.sty)
+(/opt/local/share/texmf-texlive/tex/generic/gettitlestring/gettitlestring.sty))
+ (/opt/local/share/texmf-texlive/tex/generic/stringenc/stringenc.sty)
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/pd1enc.def)
+(/opt/local/share/texmf-texlive/tex/generic/intcalc/intcalc.sty)
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/puenc.def)
+(/opt/local/share/texmf-texlive/tex/generic/bitset/bitset.sty
+(/opt/local/share/texmf-texlive/tex/generic/bigintcalc/bigintcalc.sty)))
+(/opt/local/share/texmf-texlive/tex/latex/hyperref/hluatex.def
+(/opt/local/share/texmf-texlive/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/opt/local/share/texmf-texlive/tex/generic/uniquecounter/uniquecounter.sty)))
+(/opt/local/share/texmf-texlive/tex/latex/bookmark/bkm-pdftex.def))
+(/opt/local/share/texmf-texlive/tex/luatex/luatexja/patches/lltjp-array.sty)
+(./03.aux) (/opt/local/share/texmf-texlive/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/opt/local/share/texmf-texlive/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/opt/local/share/texmf-texlive/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+(/opt/local/share/texmf-texlive/tex/latex/lm/omllmm.fd)
+(/opt/local/share/texmf-texlive/tex/latex/amsfonts/umsa.fd)
+(/opt/local/share/texmf-texlive/tex/latex/amsfonts/umsb.fd)
+
+Package unicode-math Warning: Using \overbracket and \underbracket from
+(unicode-math)                `mathtools' package.
+(unicode-math)                 
+(unicode-math)                 Use \Uoverbracket and \Uunderbracket for
+(unicode-math)                original `unicode-math' definition.
+
+
+Package unicode-math Warning: I'm going to overwrite the following commands
+(unicode-math)                from the `mathtools' package: 
+(unicode-math)                 
+(unicode-math)                     \dblcolon, \coloneqq, \Coloneqq, \eqqcolon.
+(unicode-math)                
+(unicode-math)                 
+(unicode-math)                 Note that since I won't overwrite the other
+(unicode-math)                colon-like commands, using them will lead to
+(unicode-math)                inconsistencies.
+
+(/opt/local/share/texmf-texlive/tex/latex/microtype/mt-LatinModernRoman.cfg)
+(/opt/local/share/texmf-texlive/tex/latex/graphics/graphicx.sty)
+(/opt/local/share/texmf-texlive/tex/latex/microtype/mt-msa.cfg)
+(/opt/local/share/texmf-texlive/tex/latex/microtype/mt-msb.cfg) [1{/opt/local/v
+ar/db/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+
+Class ltjsarticle Warning: deprecated old font command `\bf' used.
+(ltjsarticle)              You should note, that since 1994 LaTeX2e provides a
+(ltjsarticle)              new font selection scheme called NFSS2 with several
+(ltjsarticle)              new, combinable font commands. This ltjsarticle
+(ltjsarticle)              class has defined the old font commands like
+(ltjsarticle)              `\bf' only for compatibility on input line 171.
+
+[2] [3] [4]
+
+Package caption Warning: Unused \captionsetup[table] on input line 44.
+See the caption package documentation for explanation.
+
+[5] (./03.aux))
+ 1983 words of node memory still in use:
+   10 hlist, 2 vlist, 5 rule, 2 glue, 4 kern, 1 glyph, 572 attribute, 78 glue_s
+pec, 56 attribute_list, 1 write, 14 user_defined, 3 pdf_action nodes
+   avail lists: 1:46,2:67450,3:993,4:1036,5:338,6:227,7:8602,8:51,9:2786,10:13,
+11:184
+</opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman7-regular.otf><
+/opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmsans12-regular.otf></
+opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman10-italic.otf></o
+pt/local/share/texmf-texlive/fonts/opentype/public/lm-math/latinmodern-math.otf
+></opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman7-bold.otf></o
+pt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman12-bold.otf></opt/
+local/share/texmf-texlive/fonts/opentype/public/lm/lmroman9-italic.otf></opt/lo
+cal/share/texmf-texlive/fonts/opentype/public/lm/lmroman9-bold.otf></opt/local/
+share/texmf-texlive/fonts/opentype/public/lm/lmroman9-regular.otf></opt/local/s
+hare/texmf-texlive/fonts/opentype/public/lm/lmsans10-regular.otf></opt/local/sh
+are/texmf-texlive/fonts/opentype/public/haranoaji/HaranoAjiGothic-Medium.otf></
+opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroman10-bold.otf></opt
+/local/share/texmf-texlive/fonts/opentype/public/lm-math/latinmodern-math.otf><
+/opt/local/share/texmf-texlive/fonts/opentype/public/lm-math/latinmodern-math.o
+tf></opt/local/share/texmf-texlive/fonts/opentype/public/haranoaji/HaranoAjiMin
+cho-Regular.otf></opt/local/share/texmf-texlive/fonts/opentype/public/lm/lmroma
+n10-regular.otf>
+Output written on 03.pdf (5 pages, 151600 bytes).
+Transcript written on 03.log.

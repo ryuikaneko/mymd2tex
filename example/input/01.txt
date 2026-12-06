@@ -1,0 +1,384 @@
+spin 1/2 triangular Heisenberg model（pureなもの、次近接等・異方性等なし）の対角化のエネルギー、VMCのエネルギー、テンソルネットワークのエネルギーの値・文献をまとめてもらえますか？
+
+
+
+
+はい。かなり整理して比べられます。以下ではすべて
+
+\[
+H=J\sum_{\langle i,j\rangle}{\bf S}_i\cdot{\bf S}_j,\qquad
+S=\frac12,\qquad J=1
+\]
+
+とし、**基底状態エネルギーを1サイトあたり**
+\[
+e_0=\frac{E_0}{N}
+\]
+で統一します。三角格子では1サイトあたり3本のボンドがあるので、bond energy で報告された論文は \(e_{\rm site}=3e_{\rm bond}\) に変換しています。
+
+## まず結論
+
+現在の数値計算をまとめると、pure な最近接三角格子 Heisenberg 模型の熱力学極限については、
+
+\[
+\boxed{e_0 \simeq -0.551\sim -0.552}
+\]
+
+あたりを現代的な benchmark と考えるのが妥当です。
+
+一方、古典的な ED 文献では
+
+\[
+e_0\simeq -0.5445
+\]
+
+という値がよく引用されます。これは「ED が間違っている」のではなく、**ED が厳密なのは有限サイズまでで、\(-0.5445\) は \(N\to\infty\) への古い外挿値**だからです。実際、\(N=36\) そのものの厳密 ED は
+
+\[
+\boxed{e_0(N=36)=-0.5603734}
+\]
+
+です。Bernu らは \(N\le36\) を厳密対角化しています。 [arXiv](https://arxiv.org/pdf/cond-mat/9407028)
+
+### 熱力学極限の比較
+
+| 方法 | \(e_0/J\) | 年 | コメント |
+|---|---:|---:|---|
+| ED + finite-size extrapolation, Bernu et al. | **\(-0.5445\)** | 1994 | 有限 \(N\le36\) の ED からの古い外挿 |
+| VMC, Heidarian–Sorella–Becca | **\(-0.5470(1)\)** | 2009 | magnetic/RVB variational WF |
+| Tensor-network state, Li et al. | **\(-0.55002(30)\)** | 2022 | 論文値 \(E_b=-0.18334(10)\) を3倍 |
+| CG-iPEPS, Chi et al. | **\(\sim-0.5520\)** | 2022 | 後続 PEPS 論文で benchmark として引用 |
+| triangular-lattice iPEPS, Naumann et al. | **\(-0.55164\)** | 2026 | native triangular PEPS, finite-\(\xi\) scaling |
+| iPEPS, Ma et al. | **\(-0.5517\)** | 2026 | \(1/D\to0\) extrapolation |
+| iPEPS, Ma et al. | **\(\sim-0.5511\)** | 2026 | finite-correlation-length extrapolation |
+
+Bernu らの原論文では Hamiltonian が
+\[
+H=2\sum_{\langle ij\rangle}{\bf s}_i\cdot{\bf s}_j
+\]
+という通常の規約の2倍になっています。 [arXiv](https://arxiv.org/pdf/cond-mat/9407028)  
+彼らの熱力学極限の結果は
+\[
+\langle2{\bf s}_i\cdot{\bf s}_j\rangle_\infty=-0.363
+\]
+なので、通常の規約に直すと
+\[
+e_\infty=3\times\frac{-0.363}{2}=-0.5445.
+\]
+しかも、その外挿では renormalized spin-wave velocity を数値データだけでは決定できず、spin-wave 値を仮定していることが原論文に明記されています。したがって、これは「熱力学極限の厳密値」ではありません。 [arXiv](https://arxiv.org/pdf/cond-mat/9407028)
+
+---
+
+## 1. Exact diagonalization
+
+### \(N=36\) の厳密値
+
+Bernu, Lecheminant, Lhuillier, Pierre の ED が定番です。
+
+> B. Bernu, P. Lecheminant, C. Lhuillier, L. Pierre,  
+> “Exact spectra, spin susceptibilities and order parameter of the quantum Heisenberg antiferromagnet on the triangular lattice,”  
+> **Phys. Rev. B 50, 10048 (1994).**
+
+彼らは周期境界条件の三角格子クラスターを \(N=36\) まで Lanczos 対角化しています。 [arXiv](https://arxiv.org/pdf/cond-mat/9407028)
+
+\(N=36\) について原論文 Table I は
+
+\[
+\langle2{\bf s}_i\cdot{\bf s}_j\rangle=-0.3735823
+\]
+
+を与えています。 [arXiv](https://arxiv.org/pdf/cond-mat/9407028)
+
+したがって通常の \(J=1\) 規約では
+
+\[
+e_{36}
+=3\,\frac{-0.3735823}{2}
+=\boxed{-0.56037345}.
+\]
+
+最近の benchmark 表でも同じ
+
+\[
+\boxed{-0.5603734}
+\]
+
+が \(6\times6\) torus の exact energy として載っています。 [Ketworks](https://ketworks.org/wiki/triangular-heisenberg/)
+
+ここはかなり重要で、
+
+\[
+\boxed{\text{ED exact: }N=36\Rightarrow-0.5603734}
+\]
+
+であって、
+
+\[
+\boxed{\text{old ED extrapolation: }N\to\infty\Rightarrow-0.5445}
+\]
+
+です。同じ種類の数字ではありません。
+
+---
+
+## 2. VMC
+
+### Heidarian–Sorella–Becca, 2009
+
+VMC の比較値として非常に使いやすいのが
+
+> D. Heidarian, S. Sorella, F. Becca,  
+> “Spin-\(1/2\) Heisenberg model on the anisotropic triangular lattice: From magnetism to a one-dimensional spin liquid,”  
+> **Phys. Rev. B 80, 012404 (2009).**
+
+です。
+
+論文自体は spatially anisotropic triangular lattice を調べていますが、**isotropic point \(J'=J\)** がまさに今回の pure triangular Heisenberg model です。
+
+原論文には明確に
+
+\[
+\boxed{e_{\rm VMC}=-0.5470(1)}
+\]
+
+in the thermodynamic limit と書かれています。さらに zero/one-Lanczos-step wavefunction の variance extrapolation から
+
+\[
+e\simeq-0.551(1)
+\]
+
+とも推定しています。 [arXiv](https://arxiv.org/pdf/0902.2338)
+
+したがって、「純粋な VMC ansatz 自体の値」を一つ引用するなら
+
+\[
+\boxed{e_{\rm VMC}\simeq-0.5470}
+\]
+
+が非常に分かりやすいです。
+
+---
+
+### 同じ \(6\times6\), \(N=36\) で ED と比べる場合
+
+これはアルゴリズム性能を比較するときに便利です。
+
+| \(N=36\), PBC | \(e=E/N\) |
+|---|---:|
+| exact ED | **\(-0.5603734\)** |
+| Kaneko–Morita–Imada projected mean-field / mVMC | **\(-0.55519(4)\)** |
+| Mezzacapo–Cirac entangled-plaquette state | **\(-0.55420(5)\)** |
+| Iqbal et al. Gutzwiller-projected fermion VMC | **\(-0.548025\)** |
+
+これらの \(N=36\) benchmark は最近の benchmark compilation に原論文とともに整理されています。 [Ketworks](https://ketworks.org/wiki/triangular-heisenberg/)
+
+Kaneko–Morita–Imada は
+
+> R. Kaneko, S. Morita, M. Imada,  
+> **J. Phys. Soc. Jpn. 83, 093707 (2014)**
+
+で、多変数 VMC（mVMC）を用いた \(J_1-J_2\) triangular model の研究です。\(J_2=0\) が今回の pure model に対応します。 [arXiv](https://arxiv.org/pdf/1407.0318?utm_source=chatgpt.com#page=1)
+
+Iqbal et al. は
+
+> Y. Iqbal, W.-J. Hu, R. Thomale, D. Poilblanc, F. Becca,  
+> **Phys. Rev. B 93, 144411 (2016)**
+
+で、Gutzwiller projected fermionic states を VMC で最適化しています。 [arts.units.it](https://arts.units.it/handle/11368/2939685?utm_source=chatgpt.com)
+
+有限サイズでは変分原理がとても分かりやすく、
+
+\[
+-0.5480,\;-0.5542,\;-0.55519
+>
+-0.5603734
+\]
+
+となっており、VMC のエネルギーは厳密 ED よりちゃんと高い（less negative）です。
+
+---
+
+## 3. Tensor network
+
+### Li et al., 2022
+
+かなり引用しやすい TN benchmark が
+
+> Q. Li, H. Li, J. Zhao, H.-G. Luo, Z. Y. Xie,  
+> “Magnetization of the spin-\(1/2\) Heisenberg antiferromagnet on the triangular lattice,”  
+> **Phys. Rev. B 105, 184418 (2022).**
+
+です。
+
+tensor-network state algorithm を使って thermodynamic limit で
+
+\[
+E_b=-0.18334(10)
+\]
+
+という **energy per bond** を報告しています。 [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.105.184418?ft=1)
+
+三角格子では1サイト3 bond なので、
+
+\[
+e_0=3E_b
+=3(-0.18334)
+=\boxed{-0.55002(30)}.
+\]
+
+これは単位・規約の変換が明確なので、TN の代表値としてかなり安全に引用できます。
+
+---
+
+### Naumann–Eisert–Schmoll, 2026
+
+より新しい iPEPS benchmark としては
+
+> J. Naumann, J. Eisert, P. Schmoll,  
+> “Variational optimization of projected entangled-pair states on the triangular lattice,”  
+> **Phys. Rev. B 113, 045117 (2026).**
+
+があります。従来の「square PEPS + diagonal bond」ではなく、**三角格子そのものに native に PEPS を張る**方法です。 [APS Journals](https://journals.aps.org/prb/abstract/10.1103/g5gm-tzf8?utm_source=chatgpt.com)
+
+有限 bond dimension では
+
+\[
+\begin{array}{c|c}
+D & e\\ \hline
+2&-0.54419\\
+3&-0.54996\\
+4&-0.55089\\
+5&-0.55136
+\end{array}
+\]
+
+で、finite-correlation-length scaling により
+
+\[
+\boxed{e_{\infty}\simeq-0.55164}
+\]
+
+を得ています。 [arXiv](https://arxiv.org/pdf/2510.04907)
+
+これは非常に良い modern TN reference だと思います。
+
+---
+
+### Ma–Tu–Poilblanc–Chen, 2026
+
+さらに2026年11月に PRB accepted になった
+
+> L. Ma, W.-L. Tu, D. Poilblanc, J.-Y. Chen,  
+> “Investigation of the \(J_1-J_2\) Heisenberg model on the triangular lattice: A study with projected entangled-pair states,”  
+> **Phys. Rev. B, accepted 19 Nov. 2026**
+
+もあります。 [APS Journals](https://journals.aps.org/prb/accepted/10.1103/3sxg-rg81)
+
+\(J_2=0\) の pure model について、彼らの比較表は
+
+| method | \(e_0\) |
+|---|---:|
+| DMRG | \(-0.5503\) |
+| coarse-grained iPEPS | \(-0.5520\) |
+| triangular-lattice iPEPS | \(-0.5516\) |
+| VMC | \(-0.5470\) |
+| their PEPS, \(1/D\) extrap. | **\(-0.5517\)** |
+
+とまとめています。彼ら自身の \(D\to\infty\) extrapolation は
+
+\[
+\boxed{e=-0.5517}.
+\] :chatgpt-content-reference{index="14"}
+
+
+独立な Naumann et al. の
+
+\[
+-0.55164
+\]
+
+とほぼ同じなのがかなり印象的です。
+
+---
+
+## 4. 何を benchmark として使うのがよいか
+
+用途ごとに数字を選ぶなら、私はこんな整理にします。
+
+**有限 \(6\times6\) 計算の validation** なら
+
+\[
+\boxed{e_{\rm exact}(N=36)=-0.5603734}
+\]
+
+を使うのが一番明快です。VMC のコードや neural quantum state のチェックなら、これが基準です。 [Ketworks](https://ketworks.org/wiki/triangular-heisenberg/)
+
+**VMC の代表的 thermodynamic result** なら
+
+\[
+\boxed{e_{\rm VMC}=-0.5470(1)}
+\]
+
+（Heidarian–Sorella–Becca 2009）。 [arXiv](https://arxiv.org/pdf/0902.2338)
+
+**tensor network の現代的 benchmark** なら、
+
+\[
+\boxed{e_{\rm TN}\approx-0.5516\ {\rm to}\ -0.5517}
+\]
+
+として Naumann–Eisert–Schmoll 2026 の \(-0.55164\) や Ma et al. 2026 の \(-0.5517\) を引用するのがよいと思います。 [arXiv](https://arxiv.org/pdf/2510.04907)
+
+---
+
+## なぜ ED の \(-0.5445\) と TN の \(-0.5517\) がこんなに違う？
+
+ここは文献を読むとかなり紛らわしいポイントです。
+
+Bernu の「ED \(-0.5445\)」は、**36サイトの exact diagonalization の値ではありません**。\(N\le36\) のデータを
+
+\[
+e_N=e_\infty+\mathcal O(N^{-3/2})
+\]
+
+で外挿した結果で、その係数に入る spin-wave velocity に仮定を置いています。原論文自身が「numerical data から exact renormalized velocities を決められない」と書いています。 [arXiv](https://arxiv.org/pdf/cond-mat/9407028)
+
+したがって
+
+\[
+e_{36}^{\rm exact}=-0.56037
+\]
+
+から古い外挿で
+
+\[
+e_\infty\simeq-0.5445
+\]
+
+となった一方、より大きな有効長さを扱える DMRG/iPEPS では
+
+\[
+e_\infty\simeq-0.551
+\]
+
+側に収束している、という理解が適切です。
+
+要するに、**「ED benchmark = \(-0.5445\)」とだけ書くのは今では少し危険**です。有限サイズの ED 自体は厳密ですが、熱力学極限の外挿は別問題です。
+
+---
+
+もし論文や資料の表にそのまま載せるなら、最小セットとしては
+
+\[
+\boxed{
+\begin{array}{lll}
+\text{ED }(N=36)&-0.5603734&\text{Bernu et al. (1994)}\\
+\text{ED extrap. }N\to\infty&-0.5445&\text{Bernu et al. (1994)}\\
+\text{VMC }N\to\infty&-0.5470(1)&\text{Heidarian et al. (2009)}\\
+\text{TN }N\to\infty&-0.55002(30)&\text{Li et al. (2022)}\\
+\text{iPEPS }N\to\infty&-0.55164&\text{Naumann et al. (2026)}\\
+\text{iPEPS }N\to\infty&-0.5517&\text{Ma et al. (2026)}
+\end{array}}
+\]
+
+あたりが、一番誤解の少ない比較になると思います。

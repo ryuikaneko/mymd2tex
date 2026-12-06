@@ -1,0 +1,208 @@
+neural networkのvmcはありますか？
+
+
+
+
+
+あります。しかも pure 最近接の三角格子 \(S=1/2\) Heisenberg 模型は、**Neural Quantum State (NQS) を使った VMC の主要 benchmark の一つ**になっています。最近の結果は、通常の fermionic VMC よりかなり低いエネルギーまで到達しています。
+
+特に押さえておくとよいのは次の3系統です。
+
+| NQS / VMC | 系サイズ | \(E/N\) | 文献 |
+|---|---:|---:|---|
+| **GCNN** (group-convolutional NN) | \(6\times6\) | **\(-0.560313(3)\)** | Roth, Szabó, MacDonald, PRB 108, 054410 (2023) |
+| GCNN | \(N=108\) | **\(-0.55315(3)\)** | 同上 |
+| **RNN** | \(12\times12\) | \(-0.5493(1)\) | Moss et al., PRB 112, 134449 (2025) |
+| RNN + zero-variance / finite-size extrap. | \(L\le30\) | **\(-0.5517569(9)\)** | Moss et al. (2025) |
+| **Spatial-attention Vision Transformer** | \(18\times18\) | \(-0.551703(1)\) | Viteritti et al. (2026) |
+| 〃 | \(24\times24\) | \(-0.551602(1)\) | 〃 |
+| 〃 | \(30\times30\) | \(-0.551528(1)\) | 〃 |
+| 〃 | \(42\times42\) | **\(-0.551429(1)\)** | 〃 |
+| Transformer, \(L\to\infty\) extrap. | thermodynamic limit | **\(-0.55168(2)\)** | Viteritti et al. (2026) |
+
+すべて
+\[
+H=J\sum_{\langle ij\rangle}\mathbf S_i\cdot\mathbf S_j,\qquad J=1
+\]
+の **最近接のみ・等方的** な模型です。benchmark のまとめでもこれらの値が整理されています。[Ketworks](https://ketworks.org/wiki/triangular-heisenberg/)
+
+### 1. Roth–Szabó–MacDonald: GCNN
+
+かなり重要なのが
+
+> C. Roth, A. Szabó, A. H. MacDonald,  
+> **“High-accuracy variational Monte Carlo for frustrated magnets with deep neural networks,”**  
+> Phys. Rev. B **108**, 054410 (2023).
+
+です。space-group symmetry を組み込んだ **group convolutional neural network (GCNN)** を波動関数として VMC を行っています。[APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.054410?utm_source=chatgpt.com)
+
+特に \(6\times6\), \(N=36\) では
+
+\[
+e_{\rm GCNN}=-0.560313(3)
+\]
+
+に対して ED が
+
+\[
+e_{\rm ED}=-0.5603734.
+\]
+
+なので差は
+
+\[
+\Delta e\simeq 6.0\times10^{-5}
+\]
+
+しかありません。普通の Gutzwiller VMC の
+
+\[
+e\simeq-0.5480
+\]
+
+と比べると相当すごいです。[Ketworks](https://ketworks.org/wiki/triangular-heisenberg/)
+
+さらに \(N=108\) でも
+
+\[
+\boxed{e_{\rm GCNN}=-0.55315(3)}
+\]
+
+が報告されています。[GitHubHelp](https://githubhelp.com/quantum-many-body-leaderboard/quantum-many-body-leaderboard?utm_source=chatgpt.com)
+
+---
+
+### 2. Moss et al.: RNN-VMC
+
+もっと大きい系を直接扱ったのが
+
+> M. S. Moss, R. Wiersema, M. Hibat-Allah, J. Carrasquilla, R. G. Melko,  
+> **“Leveraging recurrence in neural network wavefunctions for large-scale simulations of Heisenberg antiferromagnets on the triangular lattice,”**  
+> Phys. Rev. B **112**, 134449 (2025).
+
+です。
+
+**2D recurrent neural network** を autoregressive wave function として使い、最大
+
+\[
+30\times30=900\ {\rm spins}
+\]
+
+まで扱っています。三角格子では sign structure の学習がかなり難しく、3-sublattice basis rotation や variational neural annealing を使って精度を改善しています。[APS Journals](https://journals.aps.org/prb/abstract/10.1103/nh89-6jmf?utm_source=chatgpt.com)
+
+たとえば \(12\times12\) の raw variational energy は
+
+\[
+e_{\rm RNN}\simeq-0.5493(1).
+\]
+
+また zero-variance extrapolation と finite-size scaling を組み合わせて、
+
+\[
+\boxed{e_\infty\simeq-0.5517569(9)}
+\]
+
+という値を出しています。[Ketworks](https://ketworks.org/wiki/triangular-heisenberg/)
+
+ただし、この **\(-0.5517569\)** は「NN 波動関数そのものの variational energy」ではなく、**zero-variance + thermodynamic extrapolation** です。ここは表を作るとき区別した方がいいです。
+
+---
+
+### 3. Viteritti–Rende–Sachdev–Carleo: Transformer VMC
+
+そして現時点で特に面白いのが2026年の
+
+> L. L. Viteritti, R. Rende, S. Sachdev, G. Carleo,  
+> **“Approaching the Thermodynamic Limit with Neural-Network Quantum States,”**  
+> arXiv:2602.02665 (2026).
+
+です。これは現在 preprint です。[arXiv](https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com)
+
+**Vision Transformer + spatial attention** を NQS として VMC し、
+
+\[
+42\times42=1764
+\]
+
+スピンまで計算しています。[arXiv](https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com)
+
+raw な variational energy が
+
+\[
+\begin{array}{c|c}
+L & e_{\rm VMC}\\
+\hline
+18 & -0.551703(1)\\
+24 & -0.551602(1)\\
+30 & -0.551528(1)\\
+42 & -0.551429(1)
+\end{array}
+\]
+
+です。[Ketworks](https://ketworks.org/wiki/triangular-heisenberg/)
+
+有限サイズでは \(L\) が大きくなるにつれてエネルギーが「高く」なるのはおかしくなく、Goldstone mode による finite-size correction が概ね
+
+\[
+e(L)=e_\infty-\frac{c}{L^3}+\cdots
+\]
+
+だからです。
+
+この finite-size scaling から
+
+\[
+\boxed{
+e_\infty=-0.55168(2)
+}
+\]
+
+を得ています。[Lacuna by Tiptree Systems](https://lacuna.tiptreesystems.com/work/approaching-the-thermodynamic-limit-with-neural-network?utm_source=chatgpt.com)
+
+---
+
+## 前の表に NN-VMC を追加するなら
+
+かなりきれいに並べると、
+
+\[
+\boxed{
+\begin{array}{lll}
+\text{ED }(N=36)
+&-0.5603734
+&\text{Bernu et al.}\\[2mm]
+
+\text{fermionic VMC }(N\to\infty)
+&-0.5470(1)
+&\text{Heidarian et al.}\\[2mm]
+
+\text{NN-VMC, GCNN }(N=36)
+&-0.560313(3)
+&\text{Roth et al.}\\[2mm]
+
+\text{NN-VMC, GCNN }(N=108)
+&-0.55315(3)
+&\text{Roth et al.}\\[2mm]
+
+\text{NN-VMC, Transformer }(42\times42)
+&-0.551429(1)
+&\text{Viteritti et al.}\\[2mm]
+
+\text{NN-VMC extrap. }(N\to\infty)
+&-0.55168(2)
+&\text{Viteritti et al.}\\[2mm]
+
+\text{iPEPS }(N\to\infty)
+&\sim-0.5516
+&\text{modern iPEPS}
+\end{array}
+}
+\]
+
+という感じです。
+
+かなり面白いことに、**現在の neural-network VMC は「普通の VMC の亜種」というより、iPEPS と真っ向から競争できる精度**まで来ています。特に \(6\times6\) の GCNN は ED と \(10^{-4}\) 以下の精度で一致しています。Roth et al. は深い GCNN と space-group symmetry を使うことで frustrated magnets で従来の variational ansatz を上回る精度を得ています。[APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.054410?utm_source=chatgpt.com)
+
+一方、**熱力学極限の比較では注意が必要**です。\(-0.55168\) や \(-0.5517569\) は有限系での variational upper bound そのものではなく、zero-variance extrapolation や \(L\to\infty\) extrapolation を経た数字なので、iPEPS の extrapolated value と比較するのはよいですが、「変分原理による厳密な upper bound」として扱うべきではありません。[Ketworks](https://ketworks.org/wiki/triangular-heisenberg/)
+
+必要なら次に、**ED / conventional VMC / NN-VMC (RBM, CNN, GCNN, RNN, Transformer) / DMRG / iPEPS を年代順・系サイズ・境界条件・エネルギー・変分か外挿かまで含めて1枚の比較表**にまとめます。これは論文の introduction や benchmark table にかなり使いやすい形にできます。

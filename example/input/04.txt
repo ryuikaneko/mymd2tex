@@ -1,0 +1,212 @@
+これまでに出てきた全ての文献の著者・タイトル・出版社・doi等をまとめて整理して載せてもらえますか？
+
+
+
+
+
+はい。これまで会話中で**原著論文として登場したものを重複除去**し、書誌情報を整理しました。前の回答では benchmark サイトや ResearchGate を参照した箇所もありましたが、以下ではできる限り **出版社の原著ページ／arXiv** に基づいています。2026年12月6日時点です。
+
+なお、\(J_1\)-\(J_2\) 模型や異方的三角格子を扱う論文も含まれますが、これまでの比較では **\(J_2=0\)** または **等方点** の pure nearest-neighbor triangular Heisenberg model の値を使っていました。
+
+## 1. Exact diagonalization
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 1992 | **B. Bernu, C. Lhuillier, L. Pierre** | *Signature of Néel order in exact spectra of quantum antiferromagnets on finite lattices* | **Physical Review Letters 69, 2590 (1992)**, American Physical Society | **10.1103/PhysRevLett.69.2590** [APS Journals](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.69.2590?utm_source=chatgpt.com) |
+| 1994 | **B. Bernu, P. Lecheminant, C. Lhuillier, L. Pierre** | *Exact spectra, spin susceptibilities, and order parameter of the quantum Heisenberg antiferromagnet on the triangular lattice* | **Physical Review B 50, 10048 (1994)**, American Physical Society | **10.1103/PhysRevB.50.10048**; arXiv:**cond-mat/9407028** [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.50.10048?utm_source=chatgpt.com) |
+
+特に後者が、\(N=36\) の
+\[
+e_0=-0.5603734
+\]
+などを引用するときの中心的な ED 文献です。APS の abstract でも周期境界クラスターを \(N=36\) まで厳密対角化したことが明記されています。 [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.50.10048?utm_source=chatgpt.com)
+
+---
+
+## 2. Conventional VMC / entangled-plaquette / mVMC
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2009 | **Dariush Heidarian, Sandro Sorella, Federico Becca** | *Spin-\(1/2\) Heisenberg model on the anisotropic triangular lattice: From magnetism to a one-dimensional spin liquid* | **Physical Review B 80, 012404 (2009)**, American Physical Society | **10.1103/PhysRevB.80.012404**; arXiv:**0902.2338** [arts.units.it](https://arts.units.it/handle/11368/2939642?utm_source=chatgpt.com) |
+| 2010 | **Fabio Mezzacapo, J. Ignacio Cirac** | *Ground-state properties of the spin-\(1/2\) antiferromagnetic Heisenberg model on the triangular lattice: a variational study based on entangled-plaquette states* | **New Journal of Physics 12, 103039 (2010)**, IOP Publishing / Deutsche Physikalische Gesellschaft | **10.1088/1367-2630/12/10/103039**; arXiv:**1006.4480** [IOPscience](https://iopscience.iop.org/article/10.1088/1367-2630/12/10/103039/pdf?utm_source=chatgpt.com#page=2) |
+| 2014 | **Ryui Kaneko, Satoshi Morita, Masatoshi Imada** | *Gapless Spin-Liquid Phase in an Extended Spin \(1/2\) Triangular Heisenberg Model* | **Journal of the Physical Society of Japan 83, 093707 (2014)**, The Physical Society of Japan | **10.7566/JPSJ.83.093707**; arXiv:**1407.0318** [Waseda University](https://waseda.elsevierpure.com/en/publications/gapless-spin-liquid-phase-in-an-extended-spin-12-triangular-heise/?utm_source=chatgpt.com) |
+| 2016 | **Yasir Iqbal, Wen-Jun Hu, Ronny Thomale, Didier Poilblanc, Federico Becca** | *Spin liquid nature in the Heisenberg \(J_1-J_2\) triangular antiferromagnet* | **Physical Review B 93, 144411 (2016)**, American Physical Society | **10.1103/PhysRevB.93.144411**; arXiv:**1601.06018** [arts.units.it](https://arts.units.it/handle/11368/2939685?utm_source=chatgpt.com) |
+
+このうち pure 最近接模型との比較に特に直接的なのは、Heidarian–Sorella–Becca の**等方点**、Mezzacapo–Cirac の pure model、Kaneko–Morita–Imada と Iqbal et al. の **\(J_2=0\)** です。
+
+---
+
+## 3. DMRG
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2007 | **Steven R. White, A. L. Chernyshev** | *Néel Order in Square and Triangular Lattice Heisenberg Models* | **Physical Review Letters 99, 127004 (2007)**, American Physical Society | **10.1103/PhysRevLett.99.127004**; arXiv:**0705.2746** [APS Journals](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.99.127004?utm_source=chatgpt.com) |
+| 2024 | **Jiale Huang, Xiangjian Qian, Mingpu Qin** | *On the magnetization of the \(120^\circ\) order of the spin-\(1/2\) triangular lattice Heisenberg model: a DMRG revisited* | **Journal of Physics: Condensed Matter 36, 185602 (2024)**, IOP Publishing | **10.1088/1361-648X/ad21a8**; arXiv:**2310.11774** [PubMed](https://pubmed.ncbi.nlm.nih.gov/38262049/?utm_source=chatgpt.com) |
+
+磁化の benchmark としてはこの2本が特に重要です。White–Chernyshev は cylinder + pinning field、Huang–Qian–Qin は最大 \(L_y=12\)、bond dimension \(D=24000\) まで計算し、後者は
+\[
+m=0.208(8)
+\]
+を報告しています。 [PubMed](https://pubmed.ncbi.nlm.nih.gov/38262049/?utm_source=chatgpt.com)
+
+---
+
+# 4. Neural-network VMC
+
+### 4.1 RBM
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2019 | **Francesco Ferrari, Federico Becca, Juan Carrasquilla** | *Neural Gutzwiller-projected variational wave functions* | **Physical Review B 100, 125131 (2019)**, American Physical Society | **10.1103/PhysRevB.100.125131**; arXiv:**1906.00463** [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.100.125131?utm_source=chatgpt.com) |
+
+これは「pure RBM」ではなく、
+
+\[
+\text{Gutzwiller-projected fermionic WF}\times\text{RBM correlator}
+\]
+
+という構成です。論文自体も RBM により Gutzwiller-projected fermionic state を改善する方法と説明しています。 [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.100.125131?utm_source=chatgpt.com)
+
+### 4.2 CNN / Lattice Convolutional Network
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2022 preprint / 2024 proceedings | **Cong Fu, Xuan Zhang, Huixin Zhang, Hongyi Ling, Shenglong Xu, Shuiwang Ji** | *Lattice Convolutional Networks for Learning Ground States of Quantum Many-Body Systems* | **Proceedings of the 2024 SIAM International Conference on Data Mining (SDM), pp. 490–498**, SIAM | **10.1137/1.9781611978032.57**; arXiv:**2206.07370** [arXiv](https://arxiv.org/abs/2206.07370?utm_source=chatgpt.com) |
+
+ここは前の回答から一つ訂正・更新があります。以前は「2022年の preprint」として紹介しましたが、その後 **2024 SIAM SDM proceedings として正式掲載**されています。 [SIAM](https://epubs.siam.org/doi/abs/10.1137/1.9781611978032.57?utm_source=chatgpt.com)
+
+### 4.3 GCNN
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2023 | **Christopher Roth, Attila Szabó, Allan H. MacDonald** | *High-accuracy variational Monte Carlo for frustrated magnets with deep neural networks* | **Physical Review B 108, 054410 (2023)**, American Physical Society | **10.1103/PhysRevB.108.054410**; arXiv:**2211.07749** [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.054410?utm_source=chatgpt.com) |
+
+space-group symmetry を組み込んだ **group convolutional neural network (GCNN)** の論文です。三角格子 \(6\times6\) の ED benchmark に非常に近いエネルギーを出した文献として重要です。 [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.108.054410?utm_source=chatgpt.com)
+
+### 4.4 RNN
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2025 | **M. Schuyler Moss, Roeland Wiersema, Mohamed Hibat-Allah, Juan Carrasquilla, Roger G. Melko** | *Leveraging recurrence in neural network wavefunctions for large-scale simulations of Heisenberg antiferromagnets on the triangular lattice* | **Physical Review B 112, 134449 (2025)**, American Physical Society | **10.1103/nh89-6jmf**; arXiv:**2505.20406** [APS Journals](https://journals.aps.org/prb/abstract/10.1103/nh89-6jmf?utm_source=chatgpt.com) |
+
+最大 \(30\times30=900\) sites まで扱った RNN-VMC の論文です。 [APS Journals](https://journals.aps.org/prb/abstract/10.1103/nh89-6jmf?utm_source=chatgpt.com)
+
+なお、
+
+\[
+\boxed{\text{10.1103/nh89-6jmf}}
+\]
+
+という DOI は見慣れない形式ですが、**誤植ではなく APS の現在の DOI です**。 [APS Journals](https://journals.aps.org/prb/abstract/10.1103/nh89-6jmf?utm_source=chatgpt.com)
+
+### 4.5 Transformer / spatial attention
+
+| 年 | 著者 | タイトル | 掲載状況 | DOI / arXiv |
+|---|---|---|---|---|
+| 2026 | **Luciano Loris Viteritti, Riccardo Rende, Subir Sachdev, Giuseppe Carleo** | *Approaching the Thermodynamic Limit with Neural-Network Quantum States* | **arXiv preprint**（2026-12-06時点） | arXiv:**2602.02665**; arXiv DOI **10.48550/arXiv.2602.02665** [arXiv](https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com) |
+
+これは spatial-attention mechanism を持つ Transformer NQS で、三角格子では最大 \(42\times42=1764\) sites を扱っています。現時点では、私が確認できた範囲では**査読誌の volume/article number は付いておらず preprint**です。 [arXiv](https://arxiv.org/abs/2602.02665?utm_source=chatgpt.com)
+
+---
+
+# 5. Tensor network / iPEPS / iPESS
+
+### 5.1 Tensor-network state
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2022 | **Qian Li, Hong Li, Jize Zhao, Hong-Gang Luo, Z. Y. Xie** | *Magnetization of the spin-\(1/2\) Heisenberg antiferromagnet on the triangular lattice* | **Physical Review B 105, 184418 (2022)**, American Physical Society | **10.1103/PhysRevB.105.184418**; arXiv:**2009.03765** [APS Journals](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.105.184418?ft=1\&utm_source=chatgpt.com) |
+
+pure triangular Heisenberg model を直接扱った tensor-network benchmark です。
+
+### 5.2 Coarse-grained iPEPS
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2022 | **Runze Chi, Yang Liu, Yuan Wan, Hai-Jun Liao, T. Xiang** | *Spin Excitation Spectra of Anisotropic Spin-\(1/2\) Triangular Lattice Heisenberg Antiferromagnets* | **Physical Review Letters 129, 227201 (2022)**, American Physical Society | **10.1103/PhysRevLett.129.227201**; arXiv:**2201.12121** [APS Journals](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.129.227201?utm_source=chatgpt.com) |
+
+後続の PEPS 論文で比較される **coarse-grained iPEPS** の結果はこちらです。
+
+### 5.3 Spiral iPEPS
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2024 | **Juraj Hasik, Philippe Corboz** | *Incommensurate Order with Translationally Invariant Projected Entangled-Pair States: Spiral States and Quantum Spin Liquid on the Anisotropic Triangular Lattice* | **Physical Review Letters 133, 176502 (2024)**, American Physical Society | **10.1103/PhysRevLett.133.176502**; arXiv:**2311.05534** [APS Journals](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.133.176502?utm_source=chatgpt.com) |
+
+異方的 triangular lattice 全体を扱いますが、等方点が今回の pure model に対応します。無限系 iPEPS を用いた磁化・エネルギー比較で重要です。 [APS Journals](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.133.176502?utm_source=chatgpt.com)
+
+### 5.4 Native triangular-lattice PEPS
+
+| 年 | 著者 | タイトル | 掲載誌・出版社 | DOI / arXiv |
+|---|---|---|---|---|
+| 2026 | **Jan Naumann, Jens Eisert, Philipp Schmoll** | *Variational optimization of projected entangled-pair states on the triangular lattice* | **Physical Review B 113, 045117 (2026)**, American Physical Society | **10.1103/g5gm-tzf8**; arXiv:**2510.04907** [APS Journals](https://journals.aps.org/prb/abstract/10.1103/g5gm-tzf8?utm_source=chatgpt.com) |
+
+これは square-lattice representation に diagonal bond を足す方式ではなく、**triangular lattice native の PEPS/CTMRG** を構築した論文です。 [APS Journals](https://journals.aps.org/prb/abstract/10.1103/g5gm-tzf8?utm_source=chatgpt.com)
+
+こちらも
+
+\[
+\boxed{\text{10.1103/g5gm-tzf8}}
+\]
+
+という新形式の APS DOI で、誤植ではありません。
+
+### 5.5 2026 PEPS
+
+| 年 | 著者 | タイトル | 掲載状況 | DOI / arXiv |
+|---|---|---|---|---|
+| 2026 | **Litao Ma, Wei-Lin Tu, Didier Poilblanc, Ji-Yao Chen** | *Investigation of the \(J_1-J_2\) Heisenberg model on the triangular lattice: A study with projected entangled-pair states* | **Physical Review B, accepted 19 Nov. 2026**, American Physical Society | **10.1103/3sxg-rg81**; arXiv:**2606.31021** [APS Journals](https://journals.aps.org/prb/accepted/10.1103/3sxg-rg81?utm_source=chatgpt.com) |
+
+2026年12月6日時点では APS が **“Accepted Paper”** として公開しており、まだ volume / article number は割り当てられていません。したがって現在の引用は
+
+> L. Ma, W.-L. Tu, D. Poilblanc, and J.-Y. Chen, *Physical Review B*, accepted (2026), DOI: 10.1103/3sxg-rg81.
+
+のようにするのが安全です。 [APS Journals](https://journals.aps.org/prb/accepted/10.1103/3sxg-rg81)
+
+---
+
+# 全文献を年代順に一本化
+
+論文リストとしてそのまま使いやすい形にすると、次の **18本** です。
+
+| No. | 年 | 手法 | 第一著者 | Journal / status | DOI |
+|---:|---:|---|---|---|---|
+| 1 | 1992 | ED | Bernu | PRL 69, 2590 | 10.1103/PhysRevLett.69.2590 |
+| 2 | 1994 | ED | Bernu | PRB 50, 10048 | 10.1103/PhysRevB.50.10048 |
+| 3 | 2007 | DMRG | White | PRL 99, 127004 | 10.1103/PhysRevLett.99.127004 |
+| 4 | 2009 | VMC | Heidarian | PRB 80, 012404 | 10.1103/PhysRevB.80.012404 |
+| 5 | 2010 | EPS/VMC | Mezzacapo | NJP 12, 103039 | 10.1088/1367-2630/12/10/103039 |
+| 6 | 2014 | mVMC | Kaneko | JPSJ 83, 093707 | 10.7566/JPSJ.83.093707 |
+| 7 | 2016 | VMC | Iqbal | PRB 93, 144411 | 10.1103/PhysRevB.93.144411 |
+| 8 | 2019 | RBM+VMC | Ferrari | PRB 100, 125131 | 10.1103/PhysRevB.100.125131 |
+| 9 | 2022/24 | CNN/LCN | Fu | SIAM SDM 2024 | 10.1137/1.9781611978032.57 |
+| 10 | 2022 | TN | Li | PRB 105, 184418 | 10.1103/PhysRevB.105.184418 |
+| 11 | 2022 | CG-iPEPS | Chi | PRL 129, 227201 | 10.1103/PhysRevLett.129.227201 |
+| 12 | 2023 | GCNN-VMC | Roth | PRB 108, 054410 | 10.1103/PhysRevB.108.054410 |
+| 13 | 2024 | DMRG | Huang | JPCM 36, 185602 | 10.1088/1361-648X/ad21a8 |
+| 14 | 2024 | spiral iPEPS | Hasik | PRL 133, 176502 | 10.1103/PhysRevLett.133.176502 |
+| 15 | 2025 | RNN-VMC | Moss | PRB 112, 134449 | 10.1103/nh89-6jmf |
+| 16 | 2026 | native iPEPS | Naumann | PRB 113, 045117 | 10.1103/g5gm-tzf8 |
+| 17 | 2026 | Transformer-VMC | Viteritti | arXiv preprint | 10.48550/arXiv.2602.02665 |
+| 18 | 2026 | iPEPS | Ma | PRB, accepted | 10.1103/3sxg-rg81 |
+
+## 特に「pure model の benchmark」を引用するなら
+
+全部を並べる必要がない場合、最低限の代表セットとしては、
+
+1. **Bernu et al. (1994)** — ED  
+2. **White & Chernyshev (2007)** — DMRG / magnetization  
+3. **Heidarian, Sorella & Becca (2009)** — conventional VMC  
+4. **Kaneko, Morita & Imada (2014)** — mVMC  
+5. **Roth, Szabó & MacDonald (2023)** — GCNN-VMC  
+6. **Huang, Qian & Qin (2024)** — modern DMRG  
+7. **Hasik & Corboz (2024)** — iPEPS  
+8. **Moss et al. (2025)** — RNN-VMC  
+9. **Naumann, Eisert & Schmoll (2026)** — native triangular iPEPS  
+10. **Viteritti et al. (2026)** — Transformer NQS
+
+あたりで、ED → conventional VMC → DMRG → neural VMC → tensor network の流れをかなりきれいにカバーできます。
+
+なお、これまで補助的に参照した **KetWorks / Quantum Many-Body Leaderboard** は原著論文ではないため、上の18本には含めていません。また ResearchGate 等も書誌情報の一次引用先としては採用せず、可能な限り出版社・arXiv の情報へ置き換えました。
+
+必要なら次に、この18本を **BibTeX形式で一括**にして、さらに前に作った「エネルギー・磁化・サイズ・境界条件」の表と文献番号 `[1]–[18]` を完全対応させた、**論文にそのまま貼れる LaTeX table + bibliography** にできます。
